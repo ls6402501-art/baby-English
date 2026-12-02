@@ -1,0 +1,16 @@
+{
+  "name": "Baby English 英语启蒙卡片",
+  "short_name": "Baby English",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eaf3ff",
+  "theme_color": "#eaf3ff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
