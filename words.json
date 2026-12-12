@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13",
+  "words": [
+    {
+      "cat": "动物 Animals",
+      "w": "Dog",
+      "ipa": "/dɔːɡ/",
+      "s": "It's a dog.",
+      "cn": "这是一只狗。",
+      "img": "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "Cat",
+      "ipa": "/kæt/",
+      "s": "It's a cat.",
+      "cn": "这是一只猫。",
+      "img": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "Bird",
+      "ipa": "/bɜːrd/",
+      "s": "I see a bird.",
+      "cn": "我看见一只鸟。",
+      "img": "https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "Rabbit",
+      "ipa": "/ˈræbɪt/",
+      "s": "The rabbit can jump.",
+      "cn": "兔子会跳。",
+      "img": "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "Duck",
+      "ipa": "/dʌk/",
+      "s": "A yellow duck.",
+      "cn": "一只黄色的小鸭子。",
+      "img": "https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "水果 Fruits",
+      "w": "Apple",
+      "ipa": "/ˈæpəl/",
+      "s": "I like apples.",
+      "cn": "我喜欢苹果。",
+      "img": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "水果 Fruits",
+      "w": "Banana",
+      "ipa": "/bəˈnænə/",
+      "s": "A yellow banana.",
+      "cn": "一根黄色的香蕉。",
+      "img": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "水果 Fruits",
+      "w": "Orange",
+      "ipa": "/ˈɔːrɪndʒ/",
+      "s": "This is an orange.",
+      "cn": "这是一个橙子。",
+      "img": "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "水果 Fruits",
+      "w": "Strawberry",
+      "ipa": "/ˈstrɔːberi/",
+      "s": "The strawberry is red.",
+      "cn": "草莓是红色的。",
+      "img": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "水果 Fruits",
+      "w": "Grapes",
+      "ipa": "/ɡreɪps/",
+      "s": "I want some grapes.",
+      "cn": "我想吃一些葡萄。",
+      "img": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "颜色 Colors",
+      "w": "Red",
+      "ipa": "/red/",
+      "s": "It is red.",
+      "cn": "它是红色的。",
+      "img": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "颜色 Colors",
+      "w": "Blue",
+      "ipa": "/bluː/",
+      "s": "The sky is blue.",
+      "cn": "天空是蓝色的。",
+      "img": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "颜色 Colors",
+      "w": "Yellow",
+      "ipa": "/ˈjeloʊ/",
+      "s": "The sun is yellow.",
+      "cn": "太阳是黄色的。",
+      "img": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "颜色 Colors",
+      "w": "Green",
+      "ipa": "/ɡriːn/",
+      "s": "The leaf is green.",
+      "cn": "叶子是绿色的。",
+      "img": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "颜色 Colors",
+      "w": "Pink",
+      "ipa": "/pɪŋk/",
+      "s": "I see a pink flower.",
+      "cn": "我看见一朵粉色的花。",
+      "img": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "日常 Daily Life",
+      "w": "Eat",
+      "ipa": "/iːt/",
+      "s": "Time to eat.",
+      "cn": "吃饭时间到了。",
+      "img": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "日常 Daily Life",
+      "w": "Drink",
+      "ipa": "/drɪŋk/",
+      "s": "Drink some water.",
+      "cn": "喝点水。",
+      "img": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "日常 Daily Life",
+      "w": "Sleep",
+      "ipa": "/sliːp/",
+      "s": "It's time to sleep.",
+      "cn": "该睡觉了。",
+      "img": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "日常 Daily Life",
+      "w": "Wash",
+      "ipa": "/wɑːʃ/",
+      "s": "Wash your hands.",
+      "cn": "洗洗手。",
+      "img": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "日常 Daily Life",
+      "w": "Jump",
+      "ipa": "/dʒʌmp/",
+      "s": "Let's jump!",
+      "cn": "我们跳一跳吧！",
+      "img": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=82"
+    }
+  ]
+}
