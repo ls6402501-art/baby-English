@@ -34,8 +34,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 .ipa{text-align:center;color:#4c79a6;font-size:16px;font-weight:600;letter-spacing:.3px;margin-bottom:6px;min-height:22px}
 .sentence{font-size:clamp(20px,5.8vw,26px);font-weight:650;text-align:center;margin:0;color:#315f8d}
 .cn{text-align:center;color:#7189a2;font-size:15px;margin:8px 0 12px}
-.soundline{display:flex;justify-content:center;align-items:center;gap:8px;color:#47739d;font-size:13px;min-height:20px} .voice-diagnostics{margin-top:6px;text-align:center;color:#8497aa;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-.controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:9px;margin-top:14px}
+.soundline{display:flex;justify-content:center;align-items:center;gap:8px;color:#47739d;font-size:13px;min-height:20px} .controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:9px;margin-top:14px}
 button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:12px 9px;background:#eaf2fc;color:#285b91;font-weight:650}
 button.primary{background:#2f659d;color:#fff}
 button:disabled{opacity:.45}
@@ -424,17 +423,6 @@ function pickVoice() {
   return fallback;
 }
 
-function updateVoiceDiagnostics(voice, rate) {
-  const selected = $("speedSelect") ? $("speedSelect").value : "0.8";
-  const name = voice && voice.name ? voice.name : "系统默认语音";
-  const lang = voice && voice.lang ? voice.lang : "语言未标注";
-  const service = voice ? (voice.localService ? "本地语音" : "网络/系统语音") : "默认";
-  const el = $("voiceDiagnostics");
-  if (el) {
-    el.textContent = `当前语音：${name}（${lang}，${service}）｜选择：${selected} 倍速｜传入语音引擎：${rate.toFixed(3)}`;
-  }
-}
-
 function speakText(text, token, isWord = false) {
   return new Promise((resolve) => {
     const spoken = formatSpeakText(text, isWord);
@@ -454,8 +442,6 @@ function speakText(text, token, isWord = false) {
       u.pitch = 1;
       const v = pickVoice();
       if (v) u.voice = v;
-      updateVoiceDiagnostics(v, u.rate);
-
       let done = false;
       let started = false;
       const finish = () => {
