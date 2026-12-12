@@ -1,7 +1,8 @@
-const CACHE_VERSION = "daily-english-v13";
+const CACHE_VERSION = "daily-english-v14";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
+  "./words.json",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
