@@ -161,6 +161,1534 @@
       "s": "Let's jump!",
       "cn": "我们跳一跳吧！",
       "img": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=82"
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "family",
+      "ipa": "/ˈfæməli/",
+      "s": "My family is here.",
+      "cn": "家庭；家人",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "mother",
+      "ipa": "/ˈmʌðər/",
+      "s": "This is my mother.",
+      "cn": "母亲；妈妈",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "mom",
+      "ipa": "/mɑːm/",
+      "s": "This is my mom.",
+      "cn": "妈妈",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "father",
+      "ipa": "/ˈfɑːðər/",
+      "s": "This is my father.",
+      "cn": "父亲；爸爸",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "dad",
+      "ipa": "/dæd/",
+      "s": "This is my dad.",
+      "cn": "爸爸",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "parents",
+      "ipa": "/ˈperənts/",
+      "s": "These are my parents.",
+      "cn": "父母",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "baby",
+      "ipa": "/ˈbeɪbi/",
+      "s": "This is my baby.",
+      "cn": "婴儿；宝宝",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "child",
+      "ipa": "/tʃaɪld/",
+      "s": "This is my child.",
+      "cn": "孩子",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "kid",
+      "ipa": "/kɪd/",
+      "s": "This is my kid.",
+      "cn": "小孩；孩子",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "son",
+      "ipa": "/sʌn/",
+      "s": "This is my son.",
+      "cn": "儿子",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "daughter",
+      "ipa": "/ˈdɔːtər/",
+      "s": "This is my daughter.",
+      "cn": "女儿",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "brother",
+      "ipa": "/ˈbrʌðər/",
+      "s": "This is my brother.",
+      "cn": "兄弟；哥哥；弟弟",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "sister",
+      "ipa": "/ˈsɪstər/",
+      "s": "This is my sister.",
+      "cn": "姐妹；姐姐；妹妹",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "grandmother",
+      "ipa": "/ˈɡrænˌmʌðər/",
+      "s": "This is my grandmother.",
+      "cn": "祖母；外祖母",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "grandma",
+      "ipa": "/ˈɡrænmɑː/",
+      "s": "This is my grandma.",
+      "cn": "奶奶；外婆",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "grandfather",
+      "ipa": "/ˈɡrænˌfɑːðər/",
+      "s": "This is my grandfather.",
+      "cn": "祖父；外祖父",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "grandpa",
+      "ipa": "/ˈɡrænpɑː/",
+      "s": "This is my grandpa.",
+      "cn": "爷爷；外公",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "aunt",
+      "ipa": "/ænt/",
+      "s": "This is my aunt.",
+      "cn": "姑妈；姨妈；婶婶",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "uncle",
+      "ipa": "/ˈʌŋkəl/",
+      "s": "This is my uncle.",
+      "cn": "叔叔；舅舅；伯伯",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "cousin",
+      "ipa": "/ˈkʌzən/",
+      "s": "This is my cousin.",
+      "cn": "堂（表）兄弟姐妹",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "husband",
+      "ipa": "/ˈhʌzbənd/",
+      "s": "This is my husband.",
+      "cn": "丈夫",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "wife",
+      "ipa": "/waɪf/",
+      "s": "This is my wife.",
+      "cn": "妻子",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "friend",
+      "ipa": "/frend/",
+      "s": "This is my friend.",
+      "cn": "朋友",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "neighbor",
+      "ipa": "/ˈneɪbər/",
+      "s": "This is my neighbor.",
+      "cn": "邻居",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "guest",
+      "ipa": "/ɡest/",
+      "s": "This is my guest.",
+      "cn": "客人",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "stranger",
+      "ipa": "/ˈstreɪndʒər/",
+      "s": "A stranger is at the door.",
+      "cn": "陌生人",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "boy",
+      "ipa": "/bɔɪ/",
+      "s": "The boy is here.",
+      "cn": "男孩",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "girl",
+      "ipa": "/ɡɜːrl/",
+      "s": "The girl is here.",
+      "cn": "女孩",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "man",
+      "ipa": "/mæn/",
+      "s": "The man is here.",
+      "cn": "男人；成年男性",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "woman",
+      "ipa": "/ˈwʊmən/",
+      "s": "The woman is here.",
+      "cn": "女人；成年女性",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "adult",
+      "ipa": "/əˈdʌlt/",
+      "s": "An adult is here.",
+      "cn": "成年人",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "person",
+      "ipa": "/ˈpɜːrsən/",
+      "s": "One person is here.",
+      "cn": "人；个人",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "people",
+      "ipa": "/ˈpiːpəl/",
+      "s": "People are here.",
+      "cn": "人们",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "partner",
+      "ipa": "/ˈpɑːrtnər/",
+      "s": "This is my partner.",
+      "cn": "伙伴；搭档",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "teammate",
+      "ipa": "/ˈtiːmˌmeɪt/",
+      "s": "This is my teammate.",
+      "cn": "队友",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "classmate",
+      "ipa": "/ˈklæsˌmeɪt/",
+      "s": "This is my classmate.",
+      "cn": "同学",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "roommate",
+      "ipa": "/ˈruːmˌmeɪt/",
+      "s": "This is my roommate.",
+      "cn": "室友",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "boss",
+      "ipa": "/bɔːs/",
+      "s": "This is my boss.",
+      "cn": "老板；上司",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "coworker",
+      "ipa": "/ˈkoʊˌwɜːrkər/",
+      "s": "This is my coworker.",
+      "cn": "同事",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "leader",
+      "ipa": "/ˈliːdər/",
+      "s": "She is our leader.",
+      "cn": "领导者；带头人",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "member",
+      "ipa": "/ˈmembər/",
+      "s": "I am a member.",
+      "cn": "成员",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "hero",
+      "ipa": "/ˈhɪroʊ/",
+      "s": "This is my hero.",
+      "cn": "英雄",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "twin",
+      "ipa": "/twɪn/",
+      "s": "This is my twin.",
+      "cn": "双胞胎之一",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "relative",
+      "ipa": "/ˈrelətɪv/",
+      "s": "This is my relative.",
+      "cn": "亲戚；亲属",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "host",
+      "ipa": "/hoʊst/",
+      "s": "This is my host.",
+      "cn": "主人；主持人",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "visitor",
+      "ipa": "/ˈvɪzɪtər/",
+      "s": "The visitor is here.",
+      "cn": "访客；来访者",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "crowd",
+      "ipa": "/kraʊd/",
+      "s": "The crowd is big.",
+      "cn": "人群",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "group",
+      "ipa": "/ɡruːp/",
+      "s": "The group is ready.",
+      "cn": "群体；小组",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "team",
+      "ipa": "/tiːm/",
+      "s": "The team is ready.",
+      "cn": "团队；队伍",
+      "img": ""
+    },
+    {
+      "cat": "家庭与人物 Family & People",
+      "w": "community",
+      "ipa": "/kəˈmjuːnəti/",
+      "s": "Our community is friendly.",
+      "cn": "社区；群体",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "head",
+      "ipa": "/hed/",
+      "s": "This is my head.",
+      "cn": "头",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "hair",
+      "ipa": "/her/",
+      "s": "This is my hair.",
+      "cn": "头发",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "face",
+      "ipa": "/feɪs/",
+      "s": "This is my face.",
+      "cn": "脸",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "forehead",
+      "ipa": "/ˈfɔːrˌhed/",
+      "s": "This is my forehead.",
+      "cn": "额头",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "eye",
+      "ipa": "/aɪ/",
+      "s": "This is my eye.",
+      "cn": "眼睛",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "eyebrow",
+      "ipa": "/ˈaɪˌbraʊ/",
+      "s": "This is my eyebrow.",
+      "cn": "眉毛",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "eyelash",
+      "ipa": "/ˈaɪˌlæʃ/",
+      "s": "This is my eyelash.",
+      "cn": "睫毛",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "ear",
+      "ipa": "/ɪr/",
+      "s": "This is my ear.",
+      "cn": "耳朵",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "nose",
+      "ipa": "/noʊz/",
+      "s": "This is my nose.",
+      "cn": "鼻子",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "cheek",
+      "ipa": "/tʃiːk/",
+      "s": "This is my cheek.",
+      "cn": "脸颊",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "mouth",
+      "ipa": "/maʊθ/",
+      "s": "This is my mouth.",
+      "cn": "嘴",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "lip",
+      "ipa": "/lɪp/",
+      "s": "This is my lip.",
+      "cn": "嘴唇",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "tongue",
+      "ipa": "/tʌŋ/",
+      "s": "This is my tongue.",
+      "cn": "舌头",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "tooth",
+      "ipa": "/tuːθ/",
+      "s": "This is my tooth.",
+      "cn": "牙齿（单数）",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "teeth",
+      "ipa": "/tiːθ/",
+      "s": "These are my teeth.",
+      "cn": "牙齿（复数）",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "chin",
+      "ipa": "/tʃɪn/",
+      "s": "This is my chin.",
+      "cn": "下巴",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "neck",
+      "ipa": "/nek/",
+      "s": "This is my neck.",
+      "cn": "脖子",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "shoulder",
+      "ipa": "/ˈʃoʊldər/",
+      "s": "This is my shoulder.",
+      "cn": "肩膀",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "arm",
+      "ipa": "/ɑːrm/",
+      "s": "This is my arm.",
+      "cn": "手臂",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "elbow",
+      "ipa": "/ˈelboʊ/",
+      "s": "This is my elbow.",
+      "cn": "肘部",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "wrist",
+      "ipa": "/rɪst/",
+      "s": "This is my wrist.",
+      "cn": "手腕",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "hand",
+      "ipa": "/hænd/",
+      "s": "This is my hand.",
+      "cn": "手",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "palm",
+      "ipa": "/pɑːm/",
+      "s": "This is my palm.",
+      "cn": "手掌",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "finger",
+      "ipa": "/ˈfɪŋɡər/",
+      "s": "This is my finger.",
+      "cn": "手指",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "thumb",
+      "ipa": "/θʌm/",
+      "s": "This is my thumb.",
+      "cn": "拇指",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "nail",
+      "ipa": "/neɪl/",
+      "s": "This is my nail.",
+      "cn": "指甲；钉子",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "chest",
+      "ipa": "/tʃest/",
+      "s": "This is my chest.",
+      "cn": "胸部",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "back",
+      "ipa": "/bæk/",
+      "s": "This is my back.",
+      "cn": "背部",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "waist",
+      "ipa": "/weɪst/",
+      "s": "This is my waist.",
+      "cn": "腰",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "stomach",
+      "ipa": "/ˈstʌmək/",
+      "s": "This is my stomach.",
+      "cn": "胃；腹部",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "tummy",
+      "ipa": "/ˈtʌmi/",
+      "s": "This is my tummy.",
+      "cn": "肚子（口语）",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "hip",
+      "ipa": "/hɪp/",
+      "s": "This is my hip.",
+      "cn": "臀部；髋部",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "leg",
+      "ipa": "/leɡ/",
+      "s": "This is my leg.",
+      "cn": "腿",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "knee",
+      "ipa": "/niː/",
+      "s": "This is my knee.",
+      "cn": "膝盖",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "ankle",
+      "ipa": "/ˈæŋkəl/",
+      "s": "This is my ankle.",
+      "cn": "脚踝",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "foot",
+      "ipa": "/fʊt/",
+      "s": "This is my foot.",
+      "cn": "脚（单数）",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "feet",
+      "ipa": "/fiːt/",
+      "s": "These are my feet.",
+      "cn": "脚（复数）",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "toe",
+      "ipa": "/toʊ/",
+      "s": "This is my toe.",
+      "cn": "脚趾",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "skin",
+      "ipa": "/skɪn/",
+      "s": "This is my skin.",
+      "cn": "皮肤",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "bone",
+      "ipa": "/boʊn/",
+      "s": "This is my bone.",
+      "cn": "骨头",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "muscle",
+      "ipa": "/ˈmʌsəl/",
+      "s": "This is my muscle.",
+      "cn": "肌肉",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "heart",
+      "ipa": "/hɑːrt/",
+      "s": "This is my heart.",
+      "cn": "心脏",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "brain",
+      "ipa": "/breɪn/",
+      "s": "This is my brain.",
+      "cn": "大脑",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "blood",
+      "ipa": "/blʌd/",
+      "s": "Blood is red.",
+      "cn": "血液",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "voice",
+      "ipa": "/vɔɪs/",
+      "s": "I know that voice.",
+      "cn": "声音；嗓音",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "breath",
+      "ipa": "/breθ/",
+      "s": "Take a deep breath.",
+      "cn": "呼吸；气息",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "tear",
+      "ipa": "/tɪr/",
+      "s": "A tear is on my cheek.",
+      "cn": "眼泪",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "sweat",
+      "ipa": "/swet/",
+      "s": "I have sweat on my face.",
+      "cn": "汗；汗水",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "health",
+      "ipa": "/helθ/",
+      "s": "Health is important.",
+      "cn": "健康",
+      "img": ""
+    },
+    {
+      "cat": "身体 Body",
+      "w": "body",
+      "ipa": "/ˈbɑːdi/",
+      "s": "This is my body.",
+      "cn": "身体",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "animal",
+      "ipa": "/ˈænɪməl/",
+      "s": "I see an animal.",
+      "cn": "动物",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "pet",
+      "ipa": "/pet/",
+      "s": "I see a pet.",
+      "cn": "宠物",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "puppy",
+      "ipa": "/ˈpʌpi/",
+      "s": "I see a puppy.",
+      "cn": "小狗",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "kitten",
+      "ipa": "/ˈkɪtən/",
+      "s": "I see a kitten.",
+      "cn": "小猫",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "fish",
+      "ipa": "/fɪʃ/",
+      "s": "I see a fish.",
+      "cn": "鱼",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "goose",
+      "ipa": "/ɡuːs/",
+      "s": "I see a goose.",
+      "cn": "鹅",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "chicken",
+      "ipa": "/ˈtʃɪkɪn/",
+      "s": "I see a chicken.",
+      "cn": "鸡；鸡肉",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "rooster",
+      "ipa": "/ˈruːstər/",
+      "s": "I see a rooster.",
+      "cn": "公鸡",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "pig",
+      "ipa": "/pɪɡ/",
+      "s": "I see a pig.",
+      "cn": "猪",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "cow",
+      "ipa": "/kaʊ/",
+      "s": "I see a cow.",
+      "cn": "奶牛；母牛",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "bull",
+      "ipa": "/bʊl/",
+      "s": "I see a bull.",
+      "cn": "公牛",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "horse",
+      "ipa": "/hɔːrs/",
+      "s": "I see a horse.",
+      "cn": "马",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "pony",
+      "ipa": "/ˈpoʊni/",
+      "s": "I see a pony.",
+      "cn": "小马",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "sheep",
+      "ipa": "/ʃiːp/",
+      "s": "I see a sheep.",
+      "cn": "绵羊",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "lamb",
+      "ipa": "/læm/",
+      "s": "I see a lamb.",
+      "cn": "小羊；羔羊",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "goat",
+      "ipa": "/ɡoʊt/",
+      "s": "I see a goat.",
+      "cn": "山羊",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "bunny",
+      "ipa": "/ˈbʌni/",
+      "s": "I see a bunny.",
+      "cn": "兔子（儿语）",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "mouse",
+      "ipa": "/maʊs/",
+      "s": "I see a mouse.",
+      "cn": "老鼠；小鼠",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "squirrel",
+      "ipa": "/ˈskwɜːrəl/",
+      "s": "I see a squirrel.",
+      "cn": "松鼠",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "bear",
+      "ipa": "/ber/",
+      "s": "I see a bear.",
+      "cn": "熊",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "panda",
+      "ipa": "/ˈpændə/",
+      "s": "I see a panda.",
+      "cn": "熊猫",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "lion",
+      "ipa": "/ˈlaɪən/",
+      "s": "I see a lion.",
+      "cn": "狮子",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "tiger",
+      "ipa": "/ˈtaɪɡər/",
+      "s": "I see a tiger.",
+      "cn": "老虎",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "elephant",
+      "ipa": "/ˈelɪfənt/",
+      "s": "I see an elephant.",
+      "cn": "大象",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "monkey",
+      "ipa": "/ˈmʌŋki/",
+      "s": "I see a monkey.",
+      "cn": "猴子",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "giraffe",
+      "ipa": "/dʒəˈræf/",
+      "s": "I see a giraffe.",
+      "cn": "长颈鹿",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "zebra",
+      "ipa": "/ˈziːbrə/",
+      "s": "I see a zebra.",
+      "cn": "斑马",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "wolf",
+      "ipa": "/wʊlf/",
+      "s": "I see a wolf.",
+      "cn": "狼",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "fox",
+      "ipa": "/fɑːks/",
+      "s": "I see a fox.",
+      "cn": "狐狸",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "deer",
+      "ipa": "/dɪr/",
+      "s": "I see a deer.",
+      "cn": "鹿",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "camel",
+      "ipa": "/ˈkæməl/",
+      "s": "I see a camel.",
+      "cn": "骆驼",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "kangaroo",
+      "ipa": "/ˌkæŋɡəˈruː/",
+      "s": "I see a kangaroo.",
+      "cn": "袋鼠",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "koala",
+      "ipa": "/koʊˈɑːlə/",
+      "s": "I see a koala.",
+      "cn": "考拉；树袋熊",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "frog",
+      "ipa": "/frɑːɡ/",
+      "s": "I see a frog.",
+      "cn": "青蛙",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "turtle",
+      "ipa": "/ˈtɜːrtəl/",
+      "s": "I see a turtle.",
+      "cn": "乌龟",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "snake",
+      "ipa": "/sneɪk/",
+      "s": "I see a snake.",
+      "cn": "蛇",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "crocodile",
+      "ipa": "/ˈkrɑːkəˌdaɪl/",
+      "s": "I see a crocodile.",
+      "cn": "鳄鱼",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "whale",
+      "ipa": "/weɪl/",
+      "s": "I see a whale.",
+      "cn": "鲸鱼",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "dolphin",
+      "ipa": "/ˈdɑːlfɪn/",
+      "s": "I see a dolphin.",
+      "cn": "海豚",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "shark",
+      "ipa": "/ʃɑːrk/",
+      "s": "I see a shark.",
+      "cn": "鲨鱼",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "crab",
+      "ipa": "/kræb/",
+      "s": "I see a crab.",
+      "cn": "螃蟹",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "bee",
+      "ipa": "/biː/",
+      "s": "I see a bee.",
+      "cn": "蜜蜂",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "butterfly",
+      "ipa": "/ˈbʌtərˌflaɪ/",
+      "s": "I see a butterfly.",
+      "cn": "蝴蝶",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "ant",
+      "ipa": "/ænt/",
+      "s": "I see an ant.",
+      "cn": "蚂蚁",
+      "img": ""
+    },
+    {
+      "cat": "动物 Animals",
+      "w": "spider",
+      "ipa": "/ˈspaɪdər/",
+      "s": "I see a spider.",
+      "cn": "蜘蛛",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "fruit",
+      "ipa": "/fruːt/",
+      "s": "I like fruit.",
+      "cn": "水果",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "vegetable",
+      "ipa": "/ˈvedʒtəbəl/",
+      "s": "I eat vegetables.",
+      "cn": "蔬菜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "plant",
+      "ipa": "/plænt/",
+      "s": "This plant is green.",
+      "cn": "植物",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "tree",
+      "ipa": "/triː/",
+      "s": "I see a tree.",
+      "cn": "树",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "flower",
+      "ipa": "/ˈflaʊər/",
+      "s": "I see a flower.",
+      "cn": "花",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "grass",
+      "ipa": "/ɡræs/",
+      "s": "The grass is green.",
+      "cn": "草",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "leaf",
+      "ipa": "/liːf/",
+      "s": "The leaf is green.",
+      "cn": "叶子",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "root",
+      "ipa": "/ruːt/",
+      "s": "I see a root.",
+      "cn": "根",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "seed",
+      "ipa": "/siːd/",
+      "s": "I see a seed.",
+      "cn": "种子",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "pear",
+      "ipa": "/per/",
+      "s": "I see a pear.",
+      "cn": "梨",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "peach",
+      "ipa": "/piːtʃ/",
+      "s": "I see a peach.",
+      "cn": "桃子",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "plum",
+      "ipa": "/plʌm/",
+      "s": "I see a plum.",
+      "cn": "李子",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "cherry",
+      "ipa": "/ˈtʃeri/",
+      "s": "I see a cherry.",
+      "cn": "樱桃",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "grape",
+      "ipa": "/ɡreɪp/",
+      "s": "I see a grape.",
+      "cn": "葡萄",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "watermelon",
+      "ipa": "/ˈwɔːtərˌmelən/",
+      "s": "I see a watermelon.",
+      "cn": "西瓜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "lemon",
+      "ipa": "/ˈlemən/",
+      "s": "I see a lemon.",
+      "cn": "柠檬",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "mango",
+      "ipa": "/ˈmæŋɡoʊ/",
+      "s": "I see a mango.",
+      "cn": "芒果",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "pineapple",
+      "ipa": "/ˈpaɪnˌæpəl/",
+      "s": "I see a pineapple.",
+      "cn": "菠萝",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "kiwi",
+      "ipa": "/ˈkiːwiː/",
+      "s": "I see a kiwi.",
+      "cn": "猕猴桃；奇异果",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "coconut",
+      "ipa": "/ˈkoʊkəˌnʌt/",
+      "s": "I see a coconut.",
+      "cn": "椰子",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "tomato",
+      "ipa": "/təˈmeɪtoʊ/",
+      "s": "I see a tomato.",
+      "cn": "西红柿",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "potato",
+      "ipa": "/pəˈteɪtoʊ/",
+      "s": "I see a potato.",
+      "cn": "土豆",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "carrot",
+      "ipa": "/ˈkerət/",
+      "s": "I see a carrot.",
+      "cn": "胡萝卜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "cucumber",
+      "ipa": "/ˈkjuːˌkʌmbər/",
+      "s": "I see a cucumber.",
+      "cn": "黄瓜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "onion",
+      "ipa": "/ˈʌnjən/",
+      "s": "I see an onion.",
+      "cn": "洋葱",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "garlic",
+      "ipa": "/ˈɡɑːrlɪk/",
+      "s": "I like garlic.",
+      "cn": "大蒜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "cabbage",
+      "ipa": "/ˈkæbɪdʒ/",
+      "s": "I see a cabbage.",
+      "cn": "卷心菜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "broccoli",
+      "ipa": "/ˈbrɑːkəli/",
+      "s": "I like broccoli.",
+      "cn": "西兰花",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "corn",
+      "ipa": "/kɔːrn/",
+      "s": "I like corn.",
+      "cn": "玉米",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "bean",
+      "ipa": "/biːn/",
+      "s": "I see a bean.",
+      "cn": "豆子",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "pea",
+      "ipa": "/piː/",
+      "s": "I see a pea.",
+      "cn": "豌豆",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "pepper",
+      "ipa": "/ˈpepər/",
+      "s": "I see a pepper.",
+      "cn": "辣椒；甜椒；胡椒",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "pumpkin",
+      "ipa": "/ˈpʌmpkɪn/",
+      "s": "I see a pumpkin.",
+      "cn": "南瓜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "mushroom",
+      "ipa": "/ˈmʌʃruːm/",
+      "s": "I see a mushroom.",
+      "cn": "蘑菇",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "spinach",
+      "ipa": "/ˈspɪnɪtʃ/",
+      "s": "I like spinach.",
+      "cn": "菠菜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "lettuce",
+      "ipa": "/ˈletɪs/",
+      "s": "I like lettuce.",
+      "cn": "生菜",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "rose",
+      "ipa": "/roʊz/",
+      "s": "I see a rose.",
+      "cn": "玫瑰",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "sunflower",
+      "ipa": "/ˈsʌnˌflaʊər/",
+      "s": "I see a sunflower.",
+      "cn": "向日葵",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "bamboo",
+      "ipa": "/ˌbæmˈbuː/",
+      "s": "Pandas eat bamboo.",
+      "cn": "竹子",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "pine",
+      "ipa": "/paɪn/",
+      "s": "I see a pine tree.",
+      "cn": "松树",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "forest",
+      "ipa": "/ˈfɔːrɪst/",
+      "s": "The forest is green.",
+      "cn": "森林",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "bush",
+      "ipa": "/bʊʃ/",
+      "s": "I see a bush.",
+      "cn": "灌木",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "garden",
+      "ipa": "/ˈɡɑːrdən/",
+      "s": "I see a garden.",
+      "cn": "花园",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "farm",
+      "ipa": "/fɑːrm/",
+      "s": "I see a farm.",
+      "cn": "农场",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "harvest",
+      "ipa": "/ˈhɑːrvɪst/",
+      "s": "We harvest the crops.",
+      "cn": "收获；收割",
+      "img": ""
+    },
+    {
+      "cat": "植物与食物 Plants & Food",
+      "w": "crop",
+      "ipa": "/krɑːp/",
+      "s": "The crop is ready.",
+      "cn": "农作物",
+      "img": ""
     }
   ]
 }
