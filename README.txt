@@ -1,4 +1,4 @@
-每日英语跟读（iPhone PWA 网页版 · v9）
+每日英语跟读（iPhone PWA 网页版 · v11）
 ==========================================
 
 更新内容：
@@ -7,7 +7,7 @@
 
 包含文件：
 - index.html          : 完整网页应用
-- service-worker.js   : 离线缓存与自动更新支持（当前版本 daily-english-v9）
+- service-worker.js   : 离线缓存与自动更新支持（当前版本 daily-english-v11）
 - manifest.webmanifest: PWA 清单与 iPhone 添加到主屏幕配置
 - icon-192.png        : 桌面图标（192x192 PNG）
 - icon.svg            : 矢量图标（SVG）
@@ -17,3 +17,5 @@
 - 单词显示与粘贴导入改为自然规范大小写，不再强制全部大写
 - 修复 runCardCycle 中缺少 waitMs 函数与 speakText 中缺少 getEffectiveRate 函数导致的点击播放无反应
 - 统一固定使用美式女声，消除手机端男女声轮换混读；调整倍速映射档位并优化手机端语速响应
+
+- v11：替换桌面图标与网页图标为可爱小狗形象（新增 icon-512.png，同步更新 icon-192.png 与 icon.svg）

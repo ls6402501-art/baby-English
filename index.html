@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -195,10 +195,10 @@ const STORAGE_KEYS = {
 const AFTER_SPEAK_PAUSE = 500;
 const INTER_REPEAT_PAUSE = 420;
 const SPEED_RATE_MAP = {
-  "0.7": 0.68,
-  "0.8": 0.78,
-  "1": 0.92,
-  "1.2": 1.15
+  "0.7": 0.65,
+  "0.8": 0.72,
+  "1": 0.8,
+  "1.2": 0.96
 };
 
 function normalizeSpeedOption(raw) {
@@ -556,9 +556,8 @@ function speakText(text, token, isWord = false) {
 
 function getEffectiveRate() {
   const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "1");
-  const base = SPEED_RATE_MAP[opt] ?? 0.92;
-  // 手机端部分浏览器对 rate 敏感，限制在 [0.5, 1.5] 合法安全区间
-  return Math.min(1.5, Math.max(0.5, base));
+  const rate = SPEED_RATE_MAP[opt] ?? 0.8;
+  return Math.min(1.5, Math.max(0.5, rate));
 }
 
 function waitMs(ms, token) {

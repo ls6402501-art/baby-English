@@ -1,10 +1,11 @@
-const CACHE_VERSION = "daily-english-v9";
+const CACHE_VERSION = "daily-english-v11";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
-  "./icon-192.png"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
