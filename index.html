@@ -561,9 +561,7 @@ function replayCurrent() {
 }
 
 function parsePastedCards(rawText) {
-  const lines = rawText.split(/
-?
-/).map((l) => l.trim()).filter(Boolean);
+  const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const parsed = [];
   for (const line of lines) {
     const parts = line.split("|").map((p) => p.trim());
