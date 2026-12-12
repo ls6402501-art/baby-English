@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
-<link rel="manifest" href="manifest.webmanifest?v=14">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=14">
+<link rel="manifest" href="manifest.webmanifest?v=15">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=15">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -480,10 +480,18 @@ function speakText(text, token, isWord = false) {
 }
 
 
+function isIOSDevice() {
+  const ua = navigator.userAgent || "";
+  return /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
 function getEffectiveRate() {
   const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "0.8");
-  const rate = SPEED_RATE_MAP[opt] ?? 0.8;
-  return Math.min(1.5, Math.max(0.5, rate));
+  const baseRate = SPEED_RATE_MAP[opt] ?? 0.8;
+  // iOS 的语音引擎听感偏快，单独降低约 15%；桌面端保持原值。
+  const adjustedRate = isIOSDevice() ? baseRate * 0.85 : baseRate;
+  return Math.min(1.5, Math.max(0.35, adjustedRate));
 }
 
 function waitMs(ms, token) {
@@ -724,7 +732,7 @@ $("install").onclick = () => toast("Safari 中点“分享”图标，再选择�
 
 async function initializeApp() {
   try {
-    const response = await fetch("./words.json?v=14", { cache: "no-cache" });
+    const response = await fetch("./words.json?v=15", { cache: "no-cache" });
     if (!response.ok) throw new Error("词库文件加载失败");
     const data = await response.json();
     const sourceWords = Array.isArray(data) ? data : data.words;
