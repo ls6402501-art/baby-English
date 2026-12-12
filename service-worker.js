@@ -1,4 +1,4 @@
-const CACHE_VERSION = "daily-english-v3";
+const CACHE_VERSION = "daily-english-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) => cache.addAll(SHELL_ASSETS))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -20,7 +21,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => (key.startsWith("daily-english-") || key.startsWith("baby-english-")) && key !== CACHE_VERSION)
+            .filter((key) => key !== CACHE_VERSION)
             .map((key) => caches.delete(key))
         )
       )

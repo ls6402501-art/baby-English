@@ -57,6 +57,7 @@ select{border:1px solid #d7e5f5;border-radius:12px;padding:8px 10px;background:#
 textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#244665;background:#fcfdff;resize:vertical}
 .tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tool-actions button{padding:9px 12px;font-size:12px;border-radius:12px}
+.repair-btn{width:100%;margin-top:12px;background:#fff7e8;border:1px solid #f0d5a6;color:#7a4f12;font-size:13px}
 .install{width:100%;margin-top:12px;background:#fff;border:1px solid #d8e7f8;font-size:13px}
 .note{font-size:12px;line-height:1.6;color:#71869b;text-align:center;margin:14px 4px 0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#254e76;color:#fff;padding:10px 15px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:30}
@@ -155,6 +156,7 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
     </div>
   </section>
 
+  <button class="repair-btn" id="repairCacheVoice">🛠 一键修复缓存与语音（清理旧缓存并重载）</button>
   <button class="install" id="install">＋ 添加到 iPhone 主屏幕（查看说明）</button>
   <p class="note">第一次请点“开始播放”授权美式语音。每张卡片按设定次数朗读完成后停留约1.5秒自动切下一张；切换分类或下次打开会自动接着上次位置往下读。</p>
 </div>
@@ -559,7 +561,8 @@ function replayCurrent() {
 }
 
 function parsePastedCards(rawText) {
-  const lines = rawText.split(/?
+  const lines = rawText.split(/
+?
 /).map((l) => l.trim()).filter(Boolean);
   const parsed = [];
   for (const line of lines) {
@@ -608,8 +611,7 @@ function applyPasted(mode) {
 }
 
 function formatCardsAsText(arr) {
-  return arr.map((c) => [c.cat || "", c.w || "", c.ipa || "", c.s || "", c.cn || "", c.img || ""].join(" | ")).join("
-");
+  return arr.map((c) => [c.cat || "", c.w || "", c.ipa || "", c.s || "", c.cn || "", c.img || ""].join(" | ")).join("\n");
 }
 
 function toast(t) {
@@ -678,8 +680,7 @@ $("fillSampleBtn").onclick = () => {
     "水果 | PEACH | /piːtʃ/ | I like peaches. | 我喜欢桃子。",
     "水果 | MANGO | /ˈmæŋɡoʊ/ | The mango is sweet. | 这个芒果很甜。",
     "日常 | WAKE UP | /weɪk ʌp/ | Time to wake up. | 该起床了。"
-  ].join("
-");
+  ].join("\n");
   toast("已填入示例，可点“追加到词库”");
 };
 $("copyAllBtn").onclick = async () => {
@@ -709,6 +710,47 @@ $("restoreDefaultBtn").onclick = () => {
   toast("已恢复默认词库");
   if (wasPlaying) start();
 };
+
+
+async function repairCacheAndVoice() {
+  stop(true);
+  $("voiceStatus").textContent = "正在清理旧缓存并重置语音...";
+  toast("正在清理旧缓存并重置语音...");
+  try {
+    if ("speechSynthesis" in window) {
+      speechSynthesis.cancel();
+      loadVoices();
+      const testUtter = new SpeechSynthesisUtterance(" ");
+      testUtter.lang = "en-US";
+      testUtter.volume = 0;
+      speechSynthesis.speak(testUtter);
+    }
+  } catch (_) {}
+
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+  } catch (_) {}
+
+  try {
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+  } catch (_) {}
+
+  try {
+    localStorage.removeItem(STORAGE_KEYS.prefs);
+  } catch (_) {}
+
+  const cleanUrl = new URL(location.href);
+  cleanUrl.searchParams.set("_v", String(Date.now()));
+  location.replace(cleanUrl.toString());
+}
+
+$("repairCacheVoice").onclick = repairCacheAndVoice;
 
 $("install").onclick = () => toast("Safari 中点“分享”图标，再选择“添加到主屏幕”。需先发布到 HTTPS 网址。");
 
