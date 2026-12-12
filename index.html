@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
-<link rel="manifest" href="manifest.webmanifest?v=12">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=12">
+<link rel="manifest" href="manifest.webmanifest?v=13">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=13">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -125,8 +125,8 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
         <label for="speedSelect">语速</label>
         <select id="speedSelect">
           <option value="0.7">0.7 倍速</option>
-          <option value="0.8">0.8 倍速</option>
-          <option value="1" selected>1 倍速</option>
+          <option value="0.8" selected>0.8 倍速</option>
+          <option value="1">1 倍速</option>
           <option value="1.2">1.2 倍速</option>
         </select>
       </div>
@@ -186,7 +186,7 @@ const DEFAULT_CARDS = [
 
 const STORAGE_KEYS = {
   cards: "daily_en_cards_v1",
-  prefs: "daily_en_prefs_v3",
+  prefs: "daily_en_prefs_v4",
   progress: "daily_en_progress_v1"
 };
 
@@ -200,10 +200,10 @@ const SPEED_RATE_MAP = {
 };
 
 function normalizeSpeedOption(raw) {
-  const s = String(raw ?? "1");
+  const s = String(raw ?? "0.8");
   if (Object.prototype.hasOwnProperty.call(SPEED_RATE_MAP, s)) return s;
   const num = parseFloat(s);
-  if (Number.isNaN(num)) return "1";
+  if (Number.isNaN(num)) return "0.8";
   if (num <= 0.72) return "0.7";
   if (num <= 0.85) return "0.8";
   if (num <= 1.05) return "1";
@@ -282,12 +282,12 @@ function loadPrefs() {
       return {
         wordCount: String(Number.isFinite(wc) && wc >= 1 ? wc : 3),
         sentenceCount: String(Number.isFinite(sc) && sc >= 1 ? sc : 1),
-        speed: normalizeSpeedOption(p.speed ?? "1"),
+        speed: normalizeSpeedOption(p.speed ?? "0.8"),
         category: p.category || "全部"
       };
     }
   } catch (_) {}
-  return { wordCount: "3", sentenceCount: "1", speed: "1", category: "全部" };
+  return { wordCount: "3", sentenceCount: "1", speed: "0.8", category: "全部" };
 }
 
 function savePrefs() {
@@ -555,7 +555,7 @@ function speakText(text, token, isWord = false) {
 
 
 function getEffectiveRate() {
-  const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "1");
+  const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "0.8");
   const rate = SPEED_RATE_MAP[opt] ?? 0.8;
   return Math.min(1.5, Math.max(0.5, rate));
 }
