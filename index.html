@@ -535,6 +535,29 @@ function speakText(text, token, isWord = false) {
 }
 
 
+function getEffectiveRate() {
+  const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "1");
+  return SPEED_RATE_MAP[opt] ?? 0.8;
+}
+
+function waitMs(ms, token) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const tick = () => {
+      if (token !== undefined && (token !== runToken || !playing)) {
+        resolve();
+        return;
+      }
+      if (Date.now() - start >= ms) {
+        resolve();
+        return;
+      }
+      setTimeout(tick, Math.min(50, Math.max(10, ms - (Date.now() - start))));
+    };
+    tick();
+  });
+}
+
 function animatePause(duration, token, onDone) {
   const startTime = Date.now();
   function step() {
