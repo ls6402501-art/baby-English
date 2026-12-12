@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
-<link rel="manifest" href="manifest.webmanifest?v=17">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=17">
+<link rel="manifest" href="manifest.webmanifest?v=18">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=18">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -34,7 +34,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 .ipa{text-align:center;color:#4c79a6;font-size:16px;font-weight:600;letter-spacing:.3px;margin-bottom:6px;min-height:22px}
 .sentence{font-size:clamp(20px,5.8vw,26px);font-weight:650;text-align:center;margin:0;color:#315f8d}
 .cn{text-align:center;color:#7189a2;font-size:15px;margin:8px 0 12px}
-.soundline{display:flex;justify-content:center;align-items:center;gap:8px;color:#47739d;font-size:13px;min-height:20px}\n .voice-diagnostics{margin-top:6px;text-align:center;color:#8497aa;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.soundline{display:flex;justify-content:center;align-items:center;gap:8px;color:#47739d;font-size:13px;min-height:20px} .voice-diagnostics{margin-top:6px;text-align:center;color:#8497aa;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 .controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:9px;margin-top:14px}
 button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:12px 9px;background:#eaf2fc;color:#285b91;font-weight:650}
 button.primary{background:#2f659d;color:#fff}
@@ -81,8 +81,7 @@ select{border:1px solid #d7e5f5;border-radius:12px;padding:8px 10px;background:#
     <div class="ipa" id="ipa">/dɔːɡ/</div>
     <p class="sentence" id="sentence">It's a dog.</p>
     <div class="cn" id="meaning">这是一只狗。</div>
-    <div class="soundline">🔊 <span id="voiceStatus">点击“开始播放”听发音</span></div>\n    <div class="voice-diagnostics" id="voiceDiagnostics">播放后显示当前语音与实际语速参数</div>
-    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="soundline">🔊 <span id="voiceStatus">点击“开始播放”听发音</span></div>    <div class="progress"><div class="bar" id="bar"></div></div>
     <div class="meta">
       <span><span id="categoryName">动物 Animals</span> · <span id="counter">1 / 20</span></span>
       <button class="link-btn" id="resetPos">↺ 回到第1张</button>
@@ -741,7 +740,7 @@ $("install").onclick = () => toast("Safari 中点“分享”图标，再选择�
 
 async function initializeApp() {
   try {
-    const response = await fetch("./words.json?v=17", { cache: "no-cache" });
+    const response = await fetch("./words.json?v=18", { cache: "no-cache" });
     if (!response.ok) throw new Error("词库文件加载失败");
     const data = await response.json();
     const sourceWords = Array.isArray(data) ? data : data.words;
