@@ -195,10 +195,10 @@ const STORAGE_KEYS = {
 const AFTER_SPEAK_PAUSE = 500;
 const INTER_REPEAT_PAUSE = 420;
 const SPEED_RATE_MAP = {
-  "0.7": 0.7,
-  "0.8": 0.75,
-  "1": 0.8,
-  "1.2": 0.92
+  "0.7": 0.68,
+  "0.8": 0.78,
+  "1": 0.92,
+  "1.2": 1.15
 };
 
 function normalizeSpeedOption(raw) {
@@ -463,21 +463,40 @@ function scoreVoice(v) {
   return score;
 }
 
+let lockedFemaleVoiceURI = "";
+
 function pickVoice() {
   loadVoices();
   if (!voices.length) return null;
-  const ranked = voices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
-  const female = ranked.find((v) => /samantha|ava|allison|susan|karen|victoria|zoe|jenny|aria|nicky/i.test(v.name));
-  const male = ranked.find((v) => /aaron|alex|daniel|fred|tom|guy|lee/i.test(v.name));
-  const pool = [female, male].filter(Boolean);
-  if (pool.length >= 2) {
-    const v = pool[voiceTurn % 2];
-    voiceTurn++;
-    return v;
+
+  // 若已锁定首选女声，优先复用同一女声，保证电脑与手机听感一致、不男女混读
+  if (lockedFemaleVoiceURI) {
+    const existing = voices.find((v) => v.voiceURI === lockedFemaleVoiceURI || v.name === lockedFemaleVoiceURI);
+    if (existing) return existing;
   }
-  const v = ranked[voiceTurn % ranked.length];
-  voiceTurn++;
-  return v;
+
+  const ranked = voices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
+  const isMaleVoice = (v) => /\b(aaron|alex|daniel|fred|tom|guy|lee|arthur|oliver|jorge|diego|david|mark|ryan)\b/i.test(v.name || "");
+  const isFemaleVoice = (v) => /samantha|ava|allison|susan|karen|victoria|zoe|jenny|aria|nicky|serena|moira|fiona|tessa|hazel|zira|eva/i.test(v.name || "");
+
+  // 1) 优先找明确的女声
+  const female = ranked.find((v) => isFemaleVoice(v) && !isMaleVoice(v));
+  if (female) {
+    lockedFemaleVoiceURI = female.voiceURI || female.name || "";
+    return female;
+  }
+
+  // 2) 其次挑非明确男声的英文语音（如系统默认女声或未标性别的自然语音）
+  const nonMale = ranked.find((v) => !isMaleVoice(v));
+  if (nonMale) {
+    lockedFemaleVoiceURI = nonMale.voiceURI || nonMale.name || "";
+    return nonMale;
+  }
+
+  // 3) 若系统仅有男声，则固定使用得分最高的一条，不轮换混读
+  const fallback = ranked[0];
+  lockedFemaleVoiceURI = fallback.voiceURI || fallback.name || "";
+  return fallback;
 }
 
 function speakText(text, token, isWord = false) {
@@ -537,7 +556,9 @@ function speakText(text, token, isWord = false) {
 
 function getEffectiveRate() {
   const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "1");
-  return SPEED_RATE_MAP[opt] ?? 0.8;
+  const base = SPEED_RATE_MAP[opt] ?? 0.92;
+  // 手机端部分浏览器对 rate 敏感，限制在 [0.5, 1.5] 合法安全区间
+  return Math.min(1.5, Math.max(0.5, base));
 }
 
 function waitMs(ms, token) {
