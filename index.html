@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
-<link rel="manifest" href="manifest.webmanifest?v=13">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=13">
+<link rel="manifest" href="manifest.webmanifest?v=14">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=14">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -49,14 +49,6 @@ button:disabled{opacity:.45}
 .field{display:flex;align-items:center;gap:6px;font-size:13px;color:#315f8d;font-weight:600}
 select{border:1px solid #d7e5f5;border-radius:12px;padding:8px 10px;background:#fff;color:#315f8d;font-size:13px}
 .replay-btn{padding:8px 14px;border-radius:12px;font-size:13px}
-.tool-box{background:rgba(255,255,255,.82);border:1px solid #e1ebf7;border-radius:20px;padding:12px 14px;margin-top:12px}
-.tool-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;padding:2px 2px;font-size:14px;color:#244665}
-.tool-body{display:none;margin-top:10px;border-top:1px dashed #d7e5f5;padding-top:10px}
-.tool-body.open{display:block}
-.hint{font-size:12px;line-height:1.55;color:#6c849b;margin:0 0 8px}
-textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#244665;background:#fcfdff;resize:vertical}
-.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tool-actions button{padding:9px 12px;font-size:12px;border-radius:12px}
 .repair-btn{width:100%;margin-top:12px;background:#fff7e8;border:1px solid #f0d5a6;color:#7a4f12;font-size:13px}
 .install{width:100%;margin-top:12px;background:#fff;border:1px solid #d8e7f8;font-size:13px}
 .note{font-size:12px;line-height:1.6;color:#71869b;text-align:center;margin:14px 4px 0}
@@ -134,26 +126,6 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
     </div>
   </section>
 
-  <section class="tool-box">
-    <button class="tool-toggle" id="toggleImport">
-      <span>✍️ 粘贴加词（一行一词，竖线 | 分隔）</span>
-      <span id="importArrow">展开</span>
-    </button>
-    <div class="tool-body" id="importBody">
-      <p class="hint">格式：<code>分类 | 单词 | 美式音标 | 短句 | 中文</code>（图片可留空，最后加 <code>| 图片网址</code> 即可）。</p>
-      <textarea id="pasteArea" placeholder="例如：
-水果 | PEACH | /piːtʃ/ | I like peaches. | 我喜欢桃子。
-日常 | WAKE UP | /weɪk ʌp/ | Time to wake up. | 该起床了。"></textarea>
-      <div class="tool-actions">
-        <button class="primary" id="appendBtn">＋ 追加到词库</button>
-        <button id="replaceBtn">覆盖当前词库</button>
-        <button id="fillSampleBtn">填入示例</button>
-        <button id="copyAllBtn">📋 复制全部词库</button>
-        <button id="restoreDefaultBtn">恢复默认词库</button>
-      </div>
-    </div>
-  </section>
-
   <button class="repair-btn" id="repairCacheVoice">🛠 一键修复缓存与语音（清理旧缓存并重载）</button>
   <button class="install" id="install">＋ 添加到 iPhone 主屏幕（查看说明）</button>
   <p class="note">第一次请点“开始播放”授权美式语音。每张卡片按设定次数朗读完成后停留0.5秒自动切下一张；切换分类或下次打开会自动接着上次位置往下读。</p>
@@ -161,31 +133,9 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
 <div class="toast" id="toast"></div>
 
 <script>
-const DEFAULT_CARDS = [
-  {cat:"动物 Animals",w:"Dog",ipa:"/dɔːɡ/",s:"It's a dog.",cn:"这是一只狗。",img:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"Cat",ipa:"/kæt/",s:"It's a cat.",cn:"这是一只猫。",img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"Bird",ipa:"/bɜːrd/",s:"I see a bird.",cn:"我看见一只鸟。",img:"https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"Rabbit",ipa:"/ˈræbɪt/",s:"The rabbit can jump.",cn:"兔子会跳。",img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"Duck",ipa:"/dʌk/",s:"A yellow duck.",cn:"一只黄色的小鸭子。",img:"https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"Apple",ipa:"/ˈæpəl/",s:"I like apples.",cn:"我喜欢苹果。",img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"Banana",ipa:"/bəˈnænə/",s:"A yellow banana.",cn:"一根黄色的香蕉。",img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"Orange",ipa:"/ˈɔːrɪndʒ/",s:"This is an orange.",cn:"这是一个橙子。",img:"https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"Strawberry",ipa:"/ˈstrɔːberi/",s:"The strawberry is red.",cn:"草莓是红色的。",img:"https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"Grapes",ipa:"/ɡreɪps/",s:"I want some grapes.",cn:"我想吃一些葡萄。",img:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"Red",ipa:"/red/",s:"It is red.",cn:"它是红色的。",img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"Blue",ipa:"/bluː/",s:"The sky is blue.",cn:"天空是蓝色的。",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"Yellow",ipa:"/ˈjeloʊ/",s:"The sun is yellow.",cn:"太阳是黄色的。",img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"Green",ipa:"/ɡriːn/",s:"The leaf is green.",cn:"叶子是绿色的。",img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"Pink",ipa:"/pɪŋk/",s:"I see a pink flower.",cn:"我看见一朵粉色的花。",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"Eat",ipa:"/iːt/",s:"Time to eat.",cn:"吃饭时间到了。",img:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"Drink",ipa:"/drɪŋk/",s:"Drink some water.",cn:"喝点水。",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"Sleep",ipa:"/sliːp/",s:"It's time to sleep.",cn:"该睡觉了。",img:"https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"Wash",ipa:"/wɑːʃ/",s:"Wash your hands.",cn:"洗洗手。",img:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"Jump",ipa:"/dʒʌmp/",s:"Let's jump!",cn:"我们跳一跳吧！",img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=82"}
-];
+
 
 const STORAGE_KEYS = {
-  cards: "daily_en_cards_v1",
   prefs: "daily_en_prefs_v4",
   progress: "daily_en_progress_v1"
 };
@@ -253,25 +203,6 @@ function normalizeDisplayWord(rawText) {
     .join(" ");
 }
 
-function loadCards() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.cards);
-    if (!raw) return DEFAULT_CARDS.slice();
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length) {
-      return parsed.map((item) => ({
-        ...item,
-        w: normalizeDisplayWord(item.w || "")
-      }));
-    }
-  } catch (_) {}
-  return DEFAULT_CARDS.slice();
-}
-
-function saveCards() {
-  try { localStorage.setItem(STORAGE_KEYS.cards, JSON.stringify(cards)); } catch (_) {}
-}
-
 function loadPrefs() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.prefs);
@@ -314,7 +245,7 @@ function saveCategoryProgress(catName, idx) {
   try { localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progressMap)); } catch (_) {}
 }
 
-let cards = loadCards();
+let cards = [];
 let prefs = loadPrefs();
 let progressMap = loadProgressMap();
 
@@ -334,12 +265,7 @@ function rebuildList(keepIndexIfPossible = false) {
   const cats = getCategories();
   if (!cats.includes(category)) category = "全部";
   list = category === "全部" ? cards.slice() : cards.filter((x) => (x.cat || "未分类") === category);
-  if (!list.length) {
-    cards = DEFAULT_CARDS.slice();
-    saveCards();
-    category = "全部";
-    list = cards.slice();
-  }
+  if (!list.length) { category = "全部"; list = cards.slice(); }
   const savedIdx = Number(progressMap[category] ?? 0);
   if (keepIndexIfPossible) {
     index = Math.min(Math.max(0, index), list.length - 1);
@@ -699,58 +625,6 @@ function replayCurrent() {
   });
 }
 
-function parsePastedCards(rawText) {
-  const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const parsed = [];
-  for (const line of lines) {
-    const parts = line.split("|").map((p) => p.trim());
-    if (parts.length < 2) continue;
-    const cat = parts[0] || "自定义词库";
-    const w = normalizeDisplayWord(parts[1] || "");
-    const ipa = parts[2] || "";
-    const s = parts[3] || (w ? `This is ${w.toLowerCase()}.` : "");
-    const cn = parts[4] || "";
-    const img = parts[5] || "";
-    if (!w) continue;
-    parsed.push({ cat, w, ipa, s, cn, img });
-  }
-  return parsed;
-}
-
-function applyPasted(mode) {
-  const raw = $("pasteArea").value.trim();
-  if (!raw) {
-    toast("请先粘贴一行或多行词条");
-    return;
-  }
-  const items = parsePastedCards(raw);
-  if (!items.length) {
-    toast("未识别到有效词条，请检查是否用 | 分隔");
-    return;
-  }
-  const wasPlaying = playing;
-  stop(true);
-  if (mode === "replace") {
-    cards = items;
-    progressMap = {};
-    try { localStorage.setItem(STORAGE_KEYS.progress, "{}"); } catch (_) {}
-    category = "全部";
-  } else {
-    cards = cards.concat(items);
-  }
-  saveCards();
-  rebuildList(false);
-  savePrefs();
-  renderTabs();
-  showCard();
-  toast(mode === "replace" ? `已覆盖为 ${items.length} 条新词库` : `已追加 ${items.length} 条新词`);
-  if (wasPlaying) start();
-}
-
-function formatCardsAsText(arr) {
-  return arr.map((c) => [c.cat || "", c.w || "", c.ipa || "", c.s || "", c.cn || "", c.img || ""].join(" | ")).join("\n");
-}
-
 function toast(t) {
   $("toast").textContent = t;
   $("toast").classList.add("show");
@@ -806,48 +680,6 @@ $("resetPos").onclick = () => {
   if (wasPlaying) start();
 };
 
-$("toggleImport").onclick = () => {
-  const open = $("importBody").classList.toggle("open");
-  $("importArrow").textContent = open ? "收起" : "展开";
-};
-$("appendBtn").onclick = () => applyPasted("append");
-$("replaceBtn").onclick = () => applyPasted("replace");
-$("fillSampleBtn").onclick = () => {
-  $("pasteArea").value = [
-    "水果 | Peach | /piːtʃ/ | I like peaches. | 我喜欢桃子。",
-    "水果 | Mango | /ˈmæŋɡoʊ/ | The mango is sweet. | 这个芒果很甜。",
-    "日常 | Wake up | /weɪk ʌp/ | Time to wake up. | 该起床了。"
-  ].join("\n");
-  toast("已填入示例，可点“追加到词库”");
-};
-$("copyAllBtn").onclick = async () => {
-  const txt = formatCardsAsText(cards);
-  try {
-    await navigator.clipboard.writeText(txt);
-    toast("已复制全部词库文本");
-  } catch (_) {
-    $("pasteArea").value = txt;
-    $("importBody").classList.add("open");
-    $("importArrow").textContent = "收起";
-    toast("已填入文本框，请长按全选复制");
-  }
-};
-$("restoreDefaultBtn").onclick = () => {
-  const wasPlaying = playing;
-  stop(true);
-  cards = DEFAULT_CARDS.slice();
-  progressMap = {};
-  try { localStorage.setItem(STORAGE_KEYS.progress, "{}"); } catch (_) {}
-  saveCards();
-  category = "全部";
-  rebuildList(false);
-  savePrefs();
-  renderTabs();
-  showCard();
-  toast("已恢复默认词库");
-  if (wasPlaying) start();
-};
-
 async function repairCacheAndVoice() {
   stop(true);
   $("voiceStatus").textContent = "正在清理旧缓存并重置语音...";
@@ -890,9 +722,37 @@ $("repairCacheVoice").onclick = repairCacheAndVoice;
 
 $("install").onclick = () => toast("Safari 中点“分享”图标，再选择“添加到主屏幕”。需先发布到 HTTPS 网址。");
 
-rebuildList(false);
-renderTabs();
-showCard();
+async function initializeApp() {
+  try {
+    const response = await fetch("./words.json?v=14", { cache: "no-cache" });
+    if (!response.ok) throw new Error("词库文件加载失败");
+    const data = await response.json();
+    const sourceWords = Array.isArray(data) ? data : data.words;
+    if (!Array.isArray(sourceWords) || !sourceWords.length) throw new Error("words.json 中没有有效词条");
+    cards = sourceWords.filter((item) => item && (item.w || item.word)).map((item) => ({
+      cat: item.cat || item.category || "未分类",
+      w: normalizeDisplayWord(item.w || item.word || ""),
+      ipa: item.ipa || "",
+      s: item.s || item.sentence || "",
+      cn: item.cn || item.meaning || item.translation || "",
+      img: item.img || item.image || ""
+    }));
+    if (!cards.length) throw new Error("词库中没有可显示的单词");
+    rebuildList(false);
+    renderTabs();
+    showCard();
+  } catch (error) {
+    console.error(error);
+    $("word").textContent = "词库加载失败";
+    $("ipa").textContent = "";
+    $("sentence").textContent = "请检查网络连接后刷新页面。";
+    $("meaning").textContent = "离线首次打开时，需要先成功加载过一次词库。";
+    $("counter").textContent = "0 / 0";
+    $("voiceStatus").textContent = "暂时无法读取 words.json";
+  }
+}
+
+initializeApp();
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
