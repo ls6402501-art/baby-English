@@ -1,6 +1,6 @@
 {
-  "name": "Baby English 英语启蒙卡片",
-  "short_name": "Baby English",
+  "name": "每日英语跟读",
+  "short_name": "每日英语跟读",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#eaf3ff",

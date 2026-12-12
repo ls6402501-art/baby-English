@@ -4,1281 +4,753 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eaf3ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="每日英语跟读">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
-  :root {
-    --blue: #285b91;
-    --blue-primary: #2f659d;
-    --blue-soft: #eaf2fc;
-    --pale: #eaf3ff;
-    --ink: #244665;
-    --muted: #6c849b;
-    --border: #d8e7f8;
-  }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  body {
-    margin: 0;
-    background: linear-gradient(160deg, #edf5ff, #f8fbff 58%, #e9f2fc);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  .app {
-    width: 100%;
-    max-width: 560px;
-    margin: 0 auto;
-    padding: max(12px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
-  }
-
-  /* 顶部新版本更新提示横幅 */
-  .update-banner {
-    display: none;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    background: var(--blue-primary);
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 16px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    box-shadow: 0 6px 18px rgba(47, 101, 157, 0.22);
-  }
-
-  .update-banner.show {
-    display: flex;
-  }
-
-  .update-btn {
-    background: #fff;
-    color: var(--blue);
-    padding: 6px 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  /* 精简顶部标题区 */
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 2px 6px;
-  }
-
-  .brand {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    color: var(--ink);
-  }
-
-  /* 分类标签栏 */
-  .tabs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 8px 0 12px;
-    scrollbar-width: none;
-  }
-
-  .tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .tab {
-    border: 1px solid #d5e5f7;
-    background: #fff;
-    color: var(--blue);
-    border-radius: 18px;
-    padding: 8px 14px;
-    white-space: nowrap;
-    font-size: 13px;
-    transition: all 0.16s ease;
-  }
-
-  .tab.active {
-    background: var(--blue-primary);
-    color: #fff;
-    border-color: var(--blue-primary);
-    box-shadow: 0 4px 12px rgba(47, 101, 157, 0.2);
-  }
-
-  /* 卡片主体 */
-  .card {
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid #e1ebf7;
-    border-radius: 26px;
-    padding: 16px;
-    box-shadow: 0 12px 34px rgba(65, 105, 150, 0.10);
-  }
-
-  .photo-wrap {
-    width: 100%;
-    height: min(40vh, 275px);
-    min-height: 185px;
-    border-radius: 19px;
-    background: linear-gradient(145deg, #e7f1fd 0%, #f5f9ff 100%);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    border: 1px solid #e3eefb;
-  }
-
-  .photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* 无图或图片加载失败时的渐变卡片占位 */
-  .photo-fallback {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(145deg, #dfeeff 0%, #eef5ff 55%, #e4f0fd 100%);
-    color: var(--blue);
-    padding: 18px;
-    text-align: center;
-  }
-
-  .photo-wrap.is-fallback .photo {
-    display: none;
-  }
-
-  .photo-wrap.is-fallback .photo-fallback {
-    display: flex;
-  }
-
-  .fallback-word {
-    font-size: clamp(32px, 8.5vw, 44px);
-    font-weight: 850;
-    letter-spacing: 1.5px;
-    color: #214e7d;
-  }
-
-  .fallback-ipa {
-    font-size: 17px;
-    font-weight: 600;
-    color: #4f79a4;
-    font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-  }
-
-  .fallback-badge {
-    margin-top: 4px;
-    font-size: 11px;
-    background: rgba(255, 255, 255, 0.82);
-    color: #557ba2;
-    padding: 4px 10px;
-    border-radius: 12px;
-  }
-
-  .word {
-    font-size: clamp(34px, 9vw, 46px);
-    font-weight: 850;
-    letter-spacing: 1px;
-    text-align: center;
-    color: #245486;
-    margin: 15px 0 2px;
-    line-height: 1.15;
-  }
-
-  .ipa {
-    text-align: center;
-    font-size: 17px;
-    font-weight: 600;
-    color: #4d78a3;
-    margin: 0 0 11px;
-    font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
-    letter-spacing: 0.4px;
-  }
-
-  .sentence {
-    font-size: clamp(19px, 5.4vw, 25px);
-    font-weight: 650;
-    text-align: center;
-    margin: 0;
-    color: #315f8d;
-    line-height: 1.35;
-  }
-
-  .cn {
-    text-align: center;
-    color: #7189a2;
-    font-size: 15px;
-    margin: 7px 0 12px;
-  }
-
-  .soundline {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    color: #47739d;
-    font-size: 13px;
-    min-height: 20px;
-    font-weight: 500;
-  }
-
-  .progress {
-    height: 6px;
-    background: #e3edf8;
-    border-radius: 8px;
-    margin: 14px 2px 8px;
-    overflow: hidden;
-  }
-
-  .bar {
-    height: 100%;
-    width: 0;
-    background: #6d9fd2;
-    transition: width 0.15s linear;
-  }
-
-  .meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #7c91a7;
-    font-size: 12px;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .memory-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .memory-badge {
-    background: #eef5fd;
-    color: #3b6b9c;
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  .reset-idx-btn {
-    background: transparent;
-    color: var(--blue);
-    padding: 2px 6px;
-    font-size: 11px;
-    text-decoration: underline;
-    border-radius: 8px;
-  }
-
-  .controls {
-    display: grid;
-    grid-template-columns: 1fr 1.45fr 1fr;
-    gap: 9px;
-    margin-top: 13px;
-  }
-
-  button {
-    font: inherit;
-    cursor: pointer;
-    border: 0;
-    border-radius: 15px;
-    padding: 13px 9px;
-    background: var(--blue-soft);
-    color: var(--blue);
-    font-weight: 650;
-    transition: transform 0.1s ease, background-color 0.15s ease;
-  }
-
-  button:active {
-    transform: scale(0.98);
-  }
-
-  button.primary {
-    background: var(--blue-primary);
-    color: #fff;
-  }
-
-  /* 播放次数与语速设置面板 */
-  .settings-card {
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid #e1ebf7;
-    border-radius: 20px;
-    padding: 12px 14px;
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .settings-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-
-  .control-box {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .control-box label {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-    padding-left: 2px;
-  }
-
-  select {
-    width: 100%;
-    border: 1px solid #d7e5f5;
-    border-radius: 12px;
-    padding: 8px 8px;
-    background: #fff;
-    color: #315f8d;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .replay-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .replay-hint {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .replay-btn {
-    padding: 9px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  /* 极简“粘贴加词”折叠面板 */
-  .paste-panel {
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid #e1ebf7;
-    border-radius: 20px;
-    margin-top: 12px;
-    overflow: hidden;
-  }
-
-  .paste-header {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px 16px;
-    background: transparent;
-    color: var(--blue);
-    font-size: 14px;
-    border-radius: 0;
-  }
-
-  .paste-body {
-    display: none;
-    padding: 0 16px 16px;
-    border-top: 1px solid #edf4fc;
-  }
-
-  .paste-panel.open .paste-body {
-    display: block;
-  }
-
-  .paste-desc {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.55;
-    margin: 10px 0;
-  }
-
-  .paste-desc code {
-    background: #eef5fd;
-    color: var(--blue);
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: 11px;
-  }
-
-  .paste-top-bar {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-
-  .paste-top-bar select {
-    width: auto;
-    flex: 1;
-    min-width: 145px;
-  }
-
-  .sample-btn {
-    padding: 8px 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    background: #eef5fd;
-    color: var(--blue);
-    white-space: nowrap;
-  }
-
-  .paste-textarea {
-    width: 100%;
-    min-height: 104px;
-    border: 1px solid #d5e5f7;
-    border-radius: 14px;
-    padding: 10px 12px;
-    font: inherit;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--ink);
-    background: #fbfdff;
-    resize: vertical;
-  }
-
-  .paste-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .paste-actions button {
-    padding: 10px 10px;
-    font-size: 12.5px;
-    border-radius: 12px;
-  }
-
-  .paste-actions button.primary-full {
-    background: var(--blue-primary);
-    color: #fff;
-    grid-column: span 2;
-  }
-
-  .paste-actions button.reset-btn {
-    background: #fff2f2;
-    color: #b44343;
-    border: 1px solid #f5d6d6;
-  }
-
-  .install {
-    width: 100%;
-    margin-top: 12px;
-    background: #fff;
-    border: 1px solid var(--border);
-    font-size: 13px;
-  }
-
-  .note {
-    font-size: 12px;
-    line-height: 1.6;
-    color: #71869b;
-    text-align: center;
-    margin: 14px 4px 0;
-  }
-
-  .preview-footer-util {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-  }
-
-  .tiny-link-btn {
-    background: transparent;
-    color: #8aa0b7;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 8px;
-    text-decoration: underline;
-  }
-
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%);
-    background: #254e76;
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-    max-width: 90%;
-    text-align: center;
-    z-index: 30;
-    box-shadow: 0 8px 20px rgba(37, 78, 118, 0.25);
-  }
-
-  .toast.show {
-    opacity: 1;
-  }
+:root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#edf5ff,#f8fbff 58%,#e9f2fc);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+.app{max-width:560px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}
+.update-banner{display:none;justify-content:space-between;align-items:center;gap:10px;background:#2f659d;color:#fff;padding:10px 14px;border-radius:16px;margin-bottom:10px;font-size:13px}
+.update-banner.show{display:flex}
+.update-btn{background:#fff;color:#285b91;padding:6px 12px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow:auto;padding:6px 0 14px;scrollbar-width:none}
+.tab{border:1px solid #d5e5f7;background:#fff;color:var(--blue);border-radius:18px;padding:9px 14px;white-space:nowrap;font-size:13px}
+.tab.active{background:#2f659d;color:#fff;border-color:#2f659d}
+.card{background:rgba(255,255,255,.94);border:1px solid #e1ebf7;border-radius:26px;padding:16px;box-shadow:0 12px 34px rgba(65,105,150,.10)}
+.photo-wrap{height:min(44vh,300px);min-height:190px;border-radius:19px;background:linear-gradient(135deg,#e9f3ff,#dcebfa);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.photo{width:100%;height:100%;object-fit:cover;display:block}
+.photo-fallback{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;color:#2b5c8f}
+.photo-fallback.show{display:flex}
+.photo-fallback .fb-word{font-size:32px;font-weight:850;letter-spacing:1.2px}
+.photo-fallback .fb-ipa{font-size:16px;color:#527ba6}
+.word{font-size:clamp(34px,10vw,48px);font-weight:850;letter-spacing:1px;text-align:center;color:#245486;margin:14px 0 2px}
+.ipa{text-align:center;color:#4c79a6;font-size:16px;font-weight:600;letter-spacing:.3px;margin-bottom:6px;min-height:22px}
+.sentence{font-size:clamp(20px,5.8vw,26px);font-weight:650;text-align:center;margin:0;color:#315f8d}
+.cn{text-align:center;color:#7189a2;font-size:15px;margin:8px 0 12px}
+.soundline{display:flex;justify-content:center;align-items:center;gap:8px;color:#47739d;font-size:13px;min-height:20px}
+.controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:9px;margin-top:14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:12px 9px;background:#eaf2fc;color:#285b91;font-weight:650}
+button.primary{background:#2f659d;color:#fff}
+button:disabled{opacity:.45}
+.progress{height:6px;background:#e3edf8;border-radius:8px;margin:16px 2px 8px;overflow:hidden}
+.bar{height:100%;width:0;background:#6d9fd2;transition:width .15s linear}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#7c91a7;font-size:12px;flex-wrap:wrap}
+.link-btn{background:transparent;padding:2px 6px;border-radius:8px;font-size:12px;color:#2f659d;font-weight:600}
+.settings-panel{background:rgba(255,255,255,.82);border:1px solid #e1ebf7;border-radius:20px;padding:12px 14px;margin-top:14px}
+.settings-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.settings-row:last-child{margin-bottom:0}
+.field{display:flex;align-items:center;gap:6px;font-size:13px;color:#315f8d;font-weight:600}
+select{border:1px solid #d7e5f5;border-radius:12px;padding:8px 10px;background:#fff;color:#315f8d;font-size:13px}
+.replay-btn{padding:8px 14px;border-radius:12px;font-size:13px}
+.tool-box{background:rgba(255,255,255,.82);border:1px solid #e1ebf7;border-radius:20px;padding:12px 14px;margin-top:12px}
+.tool-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;padding:2px 2px;font-size:14px;color:#244665}
+.tool-body{display:none;margin-top:10px;border-top:1px dashed #d7e5f5;padding-top:10px}
+.tool-body.open{display:block}
+.hint{font-size:12px;line-height:1.55;color:#6c849b;margin:0 0 8px}
+textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#244665;background:#fcfdff;resize:vertical}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tool-actions button{padding:9px 12px;font-size:12px;border-radius:12px}
+.install{width:100%;margin-top:12px;background:#fff;border:1px solid #d8e7f8;font-size:13px}
+.note{font-size:12px;line-height:1.6;color:#71869b;text-align:center;margin:14px 4px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#254e76;color:#fff;padding:10px 15px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:30}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- 新版本更新提示横幅（预览中可通过底部小按钮模拟） -->
   <div class="update-banner" id="updateBanner">
-    <span>发现新版本内容，刷新后即可更新</span>
-    <button class="update-btn" id="applyUpdate" type="button">立即刷新</button>
+    <span>发现新版本内容，刷新后生效</span>
+    <button class="update-btn" id="applyUpdate">立即刷新</button>
   </div>
 
-  <!-- 精简顶部标题：仅保留通用主标题 -->
   <header>
     <div class="brand">📖 每日英语跟读</div>
   </header>
 
-  <!-- 分类标签栏 -->
-  <nav class="tabs" id="tabs" aria-label="单词分类"></nav>
+  <nav class="tabs" id="tabs"></nav>
 
-  <!-- 主卡片 -->
   <section class="card">
-    <div class="photo-wrap" id="photoWrap">
+    <div class="photo-wrap">
       <img id="photo" class="photo" alt="英语单词图片" referrerpolicy="no-referrer">
-      <!-- 无图或图片加载失败时的渐变卡片占位 -->
       <div class="photo-fallback" id="photoFallback">
-        <div class="fallback-word" id="fallbackWord">DOG</div>
-        <div class="fallback-ipa" id="fallbackIpa">/dɔːɡ/</div>
-        <div class="fallback-badge">美式读记词卡</div>
+        <div class="fb-word" id="fbWord">DOG</div>
+        <div class="fb-ipa" id="fbIpa">/dɔːɡ/</div>
       </div>
     </div>
-
     <div class="word" id="word">DOG</div>
     <div class="ipa" id="ipa">/dɔːɡ/</div>
     <p class="sentence" id="sentence">It's a dog.</p>
     <div class="cn" id="meaning">这是一只狗。</div>
-
     <div class="soundline">🔊 <span id="voiceStatus">点击“开始播放”听发音</span></div>
-
     <div class="progress"><div class="bar" id="bar"></div></div>
-
     <div class="meta">
-      <span id="categoryName">动物 Animals</span>
-      <div class="memory-group">
-        <span class="memory-badge" id="memoryBadge">已记住当前位置</span>
-        <button class="reset-idx-btn" id="resetIndexBtn" type="button">↺ 回到第1张</button>
-      </div>
-      <span id="counter">1 / 20</span>
+      <span><span id="categoryName">动物 Animals</span> · <span id="counter">1 / 20</span></span>
+      <button class="link-btn" id="resetPos">↺ 回到第1张</button>
     </div>
-
     <div class="controls">
-      <button id="prev" type="button">上一张</button>
-      <button class="primary" id="play" type="button">▶ 开始播放</button>
-      <button id="next" type="button">下一张</button>
+      <button id="prev">上一张</button>
+      <button class="primary" id="play">▶ 开始播放</button>
+      <button id="next">下一张</button>
     </div>
   </section>
 
-  <!-- 单词次数、例句次数与 4 档语速独立控制 -->
-  <div class="settings-card">
-    <div class="settings-grid">
-      <div class="control-box">
-        <label for="wordRepeat">单词次数</label>
-        <select id="wordRepeat">
-          <option value="0">0次（不读）</option>
+  <section class="settings-panel">
+    <div class="settings-row">
+      <div class="field">
+        <label for="wordCount">单词次数</label>
+        <select id="wordCount">
+          <option value="0">0次</option>
           <option value="1">1次</option>
           <option value="2">2次</option>
           <option value="3" selected>3次</option>
         </select>
       </div>
-      <div class="control-box">
-        <label for="sentenceRepeat">例句次数</label>
-        <select id="sentenceRepeat">
-          <option value="0">0次（不读）</option>
+      <div class="field">
+        <label for="sentenceCount">例句次数</label>
+        <select id="sentenceCount">
+          <option value="0">0次</option>
           <option value="1" selected>1次</option>
           <option value="2">2次</option>
         </select>
       </div>
-      <div class="control-box">
-        <label for="rateSelect">语速倍速</label>
-        <select id="rateSelect">
-          <option value="0.7">0.7</option>
-          <option value="0.8">0.8</option>
-          <option value="1" selected>1</option>
-          <option value="1.2">1.2</option>
+    </div>
+    <div class="settings-row">
+      <div class="field">
+        <label for="speedSelect">语速</label>
+        <select id="speedSelect">
+          <option value="0.7">0.7 倍速</option>
+          <option value="0.8">0.8 倍速</option>
+          <option value="1" selected>1 倍速</option>
+          <option value="1.2">1.2 倍速</option>
         </select>
       </div>
+      <button class="replay-btn" id="replay">🔊 重听当前</button>
     </div>
-    <div class="replay-row">
-      <span class="replay-hint">每次朗读与切卡间均留有跟读空隙</span>
-      <button class="replay-btn" id="replay" type="button">🔊 重听</button>
-    </div>
-  </div>
+  </section>
 
-  <!-- 极简“粘贴加词”折叠面板 -->
-  <section class="paste-panel" id="pastePanel">
-    <button class="paste-header" id="togglePastePanel" type="button">
-      <span>✍️ 粘贴加词（一行一词，竖线分隔）</span>
-      <span id="pasteArrow">展开 ▾</span>
+  <section class="tool-box">
+    <button class="tool-toggle" id="toggleImport">
+      <span>✍️ 粘贴加词（一行一词，竖线 | 分隔）</span>
+      <span id="importArrow">展开</span>
     </button>
-    <div class="paste-body">
-      <p class="paste-desc">
-        让 AI 生成词库后直接复制粘贴进来即可，每行格式：<br>
-        <code>分类 | 单词 | 美式音标 | 短句 | 中文 | 图片链接(可选)</code>
-      </p>
-      <div class="paste-top-bar">
-        <select id="addMode" aria-label="添加方式">
-          <option value="append">追加到当前词库</option>
-          <option value="replace">覆盖当前词库</option>
-        </select>
-        <button class="sample-btn" id="fillSampleBtn" type="button">✨ 填入示例词条</button>
-      </div>
-      <textarea
-        class="paste-textarea"
-        id="pasteTextarea"
-        placeholder="示例：&#10;水果 Fruits | PEACH | /piːtʃ/ | I like sweet peaches. | 我喜欢甜桃子。&#10;日常 Daily Life | WAKE UP | /weɪk ʌp/ | Time to wake up! | 该起床啦！"
-      ></textarea>
-      <div class="paste-actions">
-        <button class="primary-full" id="applyPasteBtn" type="button">＋ 确认加入词库</button>
-        <button id="copyVocabBtn" type="button">📋 复制当前词库代码</button>
-        <button class="reset-btn" id="resetDefaultBtn" type="button">↺ 恢复默认 20 词</button>
+    <div class="tool-body" id="importBody">
+      <p class="hint">格式：<code>分类 | 单词 | 美式音标 | 短句 | 中文</code>（图片可留空，最后加 <code>| 图片网址</code> 即可）。</p>
+      <textarea id="pasteArea" placeholder="例如：
+水果 | PEACH | /piːtʃ/ | I like peaches. | 我喜欢桃子。
+日常 | WAKE UP | /weɪk ʌp/ | Time to wake up. | 该起床了。"></textarea>
+      <div class="tool-actions">
+        <button class="primary" id="appendBtn">＋ 追加到词库</button>
+        <button id="replaceBtn">覆盖当前词库</button>
+        <button id="fillSampleBtn">填入示例</button>
+        <button id="copyAllBtn">📋 复制全部词库</button>
+        <button id="restoreDefaultBtn">恢复默认词库</button>
       </div>
     </div>
   </section>
 
-  <button class="install" id="install" type="button">＋ 添加到 iPhone 主屏幕（使用说明）</button>
-  <p class="note">每个分类都会自动记住上次读到的单词位置，下次打开接着往下读；切换后台或锁屏时会自动暂停朗读。</p>
-
-  <!-- 预览专用低调辅助按钮 -->
-  <div class="preview-footer-util">
-    <button class="tiny-link-btn" id="demoUpdateBtn" type="button">模拟发现新版本提示</button>
-  </div>
+  <button class="install" id="install">＋ 添加到 iPhone 主屏幕（查看说明）</button>
+  <p class="note">第一次请点“开始播放”授权美式语音。每张卡片按设定次数朗读完成后停留约1.5秒自动切下一张；切换分类或下次打开会自动接着上次位置往下读。</p>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-  // 内置 20 个基础词条（含动物、水果、颜色、日常与美式 IPA 音标）
-  const DEFAULT_CARDS = [
-    { cat: "动物 Animals", w: "DOG", ipa: "/dɔːɡ/", s: "It's a dog.", cn: "这是一只狗。", img: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "动物 Animals", w: "CAT", ipa: "/kæt/", s: "It's a cat.", cn: "这是一只猫。", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "动物 Animals", w: "BIRD", ipa: "/bɜːrd/", s: "I see a bird.", cn: "我看见一只鸟。", img: "https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "动物 Animals", w: "RABBIT", ipa: "/ˈræbɪt/", s: "The rabbit can jump.", cn: "兔子会跳。", img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "动物 Animals", w: "DUCK", ipa: "/dʌk/", s: "A yellow duck.", cn: "一只黄色的小鸭子。", img: "https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "水果 Fruits", w: "APPLE", ipa: "/ˈæpəl/", s: "I like apples.", cn: "我喜欢苹果。", img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "水果 Fruits", w: "BANANA", ipa: "/bəˈnænə/", s: "A yellow banana.", cn: "一根黄色的香蕉。", img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "水果 Fruits", w: "ORANGE", ipa: "/ˈɔːrɪndʒ/", s: "This is an orange.", cn: "这是一个橙子。", img: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "水果 Fruits", w: "STRAWBERRY", ipa: "/ˈstrɔːˌberi/", s: "The strawberry is red.", cn: "草莓是红色的。", img: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "水果 Fruits", w: "GRAPES", ipa: "/ɡreɪps/", s: "I want some grapes.", cn: "我想吃一些葡萄。", img: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "颜色 Colors", w: "RED", ipa: "/red/", s: "It is red.", cn: "它是红色的。", img: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "颜色 Colors", w: "BLUE", ipa: "/bluː/", s: "The sky is blue.", cn: "天空是蓝色的。", img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "颜色 Colors", w: "YELLOW", ipa: "/ˈjeloʊ/", s: "The sun is yellow.", cn: "太阳是黄色的。", img: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "颜色 Colors", w: "GREEN", ipa: "/ɡriːn/", s: "The leaf is green.", cn: "叶子是绿色的。", img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "颜色 Colors", w: "PINK", ipa: "/pɪŋk/", s: "I see a pink flower.", cn: "我看见一朵粉色的花。", img: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "日常 Daily Life", w: "EAT", ipa: "/iːt/", s: "Time to eat.", cn: "吃饭时间到了。", img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "日常 Daily Life", w: "DRINK", ipa: "/drɪŋk/", s: "Drink some water.", cn: "喝点水。", img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "日常 Daily Life", w: "SLEEP", ipa: "/sliːp/", s: "It's time to sleep.", cn: "该睡觉了。", img: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "日常 Daily Life", w: "WASH", ipa: "/wɑːʃ/", s: "Wash your hands.", cn: "洗洗手。", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=82" },
-    { cat: "日常 Daily Life", w: "JUMP", ipa: "/dʒʌmp/", s: "Let's jump!", cn: "我们跳一跳吧！", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=82" }
-  ];
+const DEFAULT_CARDS = [
+  {cat:"动物 Animals",w:"DOG",ipa:"/dɔːɡ/",s:"It's a dog.",cn:"这是一只狗。",img:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"CAT",ipa:"/kæt/",s:"It's a cat.",cn:"这是一只猫。",img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"BIRD",ipa:"/bɜːrd/",s:"I see a bird.",cn:"我看见一只鸟。",img:"https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"RABBIT",ipa:"/ˈræbɪt/",s:"The rabbit can jump.",cn:"兔子会跳。",img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"DUCK",ipa:"/dʌk/",s:"A yellow duck.",cn:"一只黄色的小鸭子。",img:"https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"APPLE",ipa:"/ˈæpəl/",s:"I like apples.",cn:"我喜欢苹果。",img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"BANANA",ipa:"/bəˈnænə/",s:"A yellow banana.",cn:"一根黄色的香蕉。",img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"ORANGE",ipa:"/ˈɔːrɪndʒ/",s:"This is an orange.",cn:"这是一个橙子。",img:"https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"STRAWBERRY",ipa:"/ˈstrɔːberi/",s:"The strawberry is red.",cn:"草莓是红色的。",img:"https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"GRAPES",ipa:"/ɡreɪps/",s:"I want some grapes.",cn:"我想吃一些葡萄。",img:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"RED",ipa:"/red/",s:"It is red.",cn:"它是红色的。",img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"BLUE",ipa:"/bluː/",s:"The sky is blue.",cn:"天空是蓝色的。",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"YELLOW",ipa:"/ˈjeloʊ/",s:"The sun is yellow.",cn:"太阳是黄色的。",img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"GREEN",ipa:"/ɡriːn/",s:"The leaf is green.",cn:"叶子是绿色的。",img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"PINK",ipa:"/pɪŋk/",s:"I see a pink flower.",cn:"我看见一朵粉色的花。",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"EAT",ipa:"/iːt/",s:"Time to eat.",cn:"吃饭时间到了。",img:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"DRINK",ipa:"/drɪŋk/",s:"Drink some water.",cn:"喝点水。",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"SLEEP",ipa:"/sliːp/",s:"It's time to sleep.",cn:"该睡觉了。",img:"https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"WASH",ipa:"/wɑːʃ/",s:"Wash your hands.",cn:"洗洗手。",img:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"JUMP",ipa:"/dʒʌmp/",s:"Let's jump!",cn:"我们跳一跳吧！",img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=82"}
+];
 
-  const SAMPLE_PASTE_LINES = [
-    "水果 Fruits | PEACH | /piːtʃ/ | I like sweet peaches. | 我喜欢甜桃子。",
-    "日常 Daily Life | WAKE UP | /weɪk ʌp/ | Time to wake up! | 该起床啦！",
-    "动物 Animals | TURTLE | /ˈtɜːrtl/ | The turtle walks slowly. | 小乌龟慢慢走。"
-  ].join("\n");
+const STORAGE_KEYS = {
+  cards: "daily_en_cards_v1",
+  prefs: "daily_en_prefs_v2",
+  progress: "daily_en_progress_v1"
+};
 
-  const STORAGE_KEYS = {
-    CARDS: "daily_english_cards_v1",
-    PROGRESS: "daily_english_progress_v1",
-    SETTINGS: "daily_english_settings_v1"
-  };
+const AFTER_SPEAK_PAUSE = 1500;
+const INTER_REPEAT_PAUSE = 420;
+const SPEED_RATE_MAP = {
+  "0.7": 0.7,
+  "0.8": 0.75,
+  "1": 0.8,
+  "1.2": 0.92
+};
 
-  // 4 档倍速映射：界面档位 -> 底层 SpeechSynthesisUtterance.rate
-  const RATE_MAP = {
-    "0.7": 0.7,
-    "0.8": 0.75,
-    "1": 0.8,
-    "1.2": 0.92
-  };
-  const VALID_RATE_KEYS = ["0.7", "0.8", "1", "1.2"];
+function normalizeSpeedOption(raw) {
+  const s = String(raw ?? "1");
+  if (Object.prototype.hasOwnProperty.call(SPEED_RATE_MAP, s)) return s;
+  const num = parseFloat(s);
+  if (Number.isNaN(num)) return "1";
+  if (num <= 0.72) return "0.7";
+  if (num <= 0.85) return "0.8";
+  if (num <= 1.05) return "1";
+  return "1.2";
+}
 
-  const BETWEEN_REPEAT_PAUSE = 550;
-  const AFTER_CARD_PAUSE = 1500;
-  const $ = (id) => document.getElementById(id);
+function loadCards() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.cards);
+    if (!raw) return DEFAULT_CARDS.slice();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length) return parsed;
+  } catch (_) {}
+  return DEFAULT_CARDS.slice();
+}
 
-  /**
-   * 安全读取 localStorage JSON 数据
-   */
-  function loadJson(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (_) {
-      return fallback;
-    }
-  }
+function saveCards() {
+  try { localStorage.setItem(STORAGE_KEYS.cards, JSON.stringify(cards)); } catch (_) {}
+}
 
-  /**
-   * 安全写入 localStorage JSON 数据
-   */
-  function saveJson(key, val) {
-    try {
-      localStorage.setItem(key, JSON.stringify(val));
-    } catch (_) {}
-  }
-
-  /**
-   * 将历史或任意缓存语速值归拢到合法的 4 档之一（默认 "1"）
-   */
-  function normalizeRateOption(rawRate) {
-    if (rawRate === undefined || rawRate === null) return "1";
-    const str = String(rawRate).trim();
-    if (VALID_RATE_KEYS.includes(str)) return str;
-    const num = parseFloat(str);
-    if (Number.isNaN(num)) return "1";
-    let bestKey = "1";
-    let minDiff = Infinity;
-    for (const k of VALID_RATE_KEYS) {
-      const diff = Math.abs(parseFloat(k) - num);
-      if (diff < minDiff) {
-        minDiff = diff;
-        bestKey = k;
-      }
-    }
-    return bestKey;
-  }
-
-  /**
-   * 根据当前选中的语速档位计算底层合成 rate
-   */
-  function getSpeechRate() {
-    const selected = normalizeRateOption($("rateSelect").value);
-    return RATE_MAP[selected] ?? 0.8;
-  }
-
-  let cards = loadJson(STORAGE_KEYS.CARDS, null);
-  if (!Array.isArray(cards) || !cards.length) {
-    cards = [...DEFAULT_CARDS];
-  }
-
-  let progressMap = loadJson(STORAGE_KEYS.PROGRESS, {});
-  const legacySettings = loadJson("baby_english_settings_v3", null);
-  const rawSettings = loadJson(STORAGE_KEYS.SETTINGS, legacySettings || {
-    category: "全部",
-    wordRepeat: "3",
-    sentenceRepeat: "1",
-    rate: "1"
-  });
-
-  let settings = {
-    category: rawSettings.category || "全部",
-    wordRepeat: ["0", "1", "2", "3"].includes(String(rawSettings.wordRepeat)) ? String(rawSettings.wordRepeat) : "3",
-    sentenceRepeat: ["0", "1", "2"].includes(String(rawSettings.sentenceRepeat)) ? String(rawSettings.sentenceRepeat) : "1",
-    rate: normalizeRateOption(rawSettings.rate)
-  };
-
-  let category = settings.category || "全部";
-  let list = [];
-  let index = 0;
-  let playing = false;
-  let runToken = 0;
-  let pauseTimer = null;
-  let raf = null;
-  let voices = [];
-  let voiceTurn = 0;
-
-  /**
-   * 保存当前分类进度与设置状态
-   */
-  function persistAll() {
-    progressMap[category] = index;
-    saveJson(STORAGE_KEYS.PROGRESS, progressMap);
-    saveJson(STORAGE_KEYS.SETTINGS, {
-      category,
-      wordRepeat: $("wordRepeat").value,
-      sentenceRepeat: $("sentenceRepeat").value,
-      rate: normalizeRateOption($("rateSelect").value)
-    });
-  }
-
-  function getCategories() {
-    return ["全部", ...new Set(cards.map((c) => c.cat))];
-  }
-
-  /**
-   * 同步当前分类词卡列表与记忆索引位置
-   */
-  function syncCategoryAndIndex(restoreSaved = true) {
-    const cats = getCategories();
-    if (!cats.includes(category)) {
-      category = "全部";
-    }
-    list = category === "全部" ? cards : cards.filter((c) => c.cat === category);
-    if (!list.length) {
-      category = "全部";
-      list = cards;
-    }
-    if (restoreSaved) {
-      const saved = Number(progressMap[category] || 0);
-      index = saved >= 0 && saved < list.length ? saved : 0;
-    } else if (index >= list.length) {
-      index = 0;
-    }
-  }
-
-  function renderTabs() {
-    const cats = getCategories();
-    $("tabs").innerHTML = "";
-    cats.forEach((catName) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tab" + (category === catName ? " active" : "");
-      btn.textContent = catName;
-      btn.onclick = () => {
-        const wasPlaying = playing;
-        stop(false);
-        category = catName;
-        syncCategoryAndIndex(true);
-        persistAll();
-        renderTabs();
-        showCard();
-        if (wasPlaying) start();
+function loadPrefs() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.prefs);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        wordCount: String(p.wordCount ?? "3"),
+        sentenceCount: String(p.sentenceCount ?? "1"),
+        speed: normalizeSpeedOption(p.speed ?? "1"),
+        category: p.category || "全部"
       };
-      $("tabs").appendChild(btn);
-    });
-  }
-
-  function currentCard() {
-    return list[index] || cards[0];
-  }
-
-  $("photo").onload = () => {
-    $("photoWrap").classList.remove("is-fallback");
-  };
-  $("photo").onerror = () => {
-    $("photoWrap").classList.add("is-fallback");
-  };
-
-  /**
-   * 渲染当前卡片内容与记忆状态提示
-   */
-  function showCard() {
-    const c = currentCard();
-    const formattedIpa = c.ipa ? (c.ipa.startsWith("/") ? c.ipa : `/${c.ipa}/`) : "";
-    $("fallbackWord").textContent = c.w;
-    $("fallbackIpa").textContent = formattedIpa || "American English";
-
-    if (c.img && c.img.trim()) {
-      $("photoWrap").classList.remove("is-fallback");
-      $("photo").src = c.img.trim();
-      $("photo").alt = c.w;
-    } else {
-      $("photo").removeAttribute("src");
-      $("photoWrap").classList.add("is-fallback");
     }
+  } catch (_) {}
+  return { wordCount: "3", sentenceCount: "1", speed: "1", category: "全部" };
+}
 
-    $("word").textContent = c.w;
-    $("ipa").textContent = formattedIpa;
-    $("sentence").textContent = c.s || "";
-    $("meaning").textContent = c.cn || "";
-    $("categoryName").textContent = c.cat;
-    $("counter").textContent = `${index + 1} / ${list.length}`;
-    $("memoryBadge").textContent = index > 0 ? `已记住当前位置（第 ${index + 1} 张）` : "已记住当前位置";
-    $("bar").style.width = "0%";
-    $("voiceStatus").textContent = playing ? "准备朗读" : "点击“开始播放”听发音";
-  }
+function savePrefs() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify({
+      wordCount: $("wordCount").value,
+      sentenceCount: $("sentenceCount").value,
+      speed: $("speedSelect").value,
+      category
+    }));
+  } catch (_) {}
+}
 
-  function loadVoices() {
-    if (!("speechSynthesis" in window)) return;
-    voices = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("en-us"));
-  }
+function loadProgressMap() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.progress);
+    if (raw) return JSON.parse(raw) || {};
+  } catch (_) {}
+  return {};
+}
 
-  if ("speechSynthesis" in window) {
-    loadVoices();
-    speechSynthesis.onvoiceschanged = loadVoices;
-  }
+function saveCategoryProgress(catName, idx) {
+  progressMap[catName] = idx;
+  try { localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progressMap)); } catch (_) {}
+}
 
-  /**
-   * 优先选择美式英语发音音色
-   */
-  function pickUsVoice() {
-    loadVoices();
-    if (!voices.length) return null;
-    const female = voices.find((v) => /samantha|ava|allison|susan|karen|victoria|zoe|jenny|aria/i.test(v.name));
-    const male = voices.find((v) => /alex|daniel|fred|tom|guy|aaron|lee|jorge/i.test(v.name));
-    const pool = [female, male].filter(Boolean);
-    if (pool.length >= 2) {
-      const chosen = pool[voiceTurn % 2];
-      voiceTurn++;
-      return chosen;
-    }
-    const chosen = voices[voiceTurn % voices.length];
-    voiceTurn++;
-    return chosen;
-  }
+let cards = loadCards();
+let prefs = loadPrefs();
+let progressMap = loadProgressMap();
 
-  /**
-   * 朗读单次文本并附带超时保护，避免语音队列挂起
-   */
-  function speakOnce(text, token) {
-    return new Promise((resolve) => {
-      if (!text || !("speechSynthesis" in window) || token !== runToken) {
-        resolve();
-        return;
-      }
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = getSpeechRate();
-      utter.pitch = 1;
-      const voice = pickUsVoice();
-      if (voice) utter.voice = voice;
+let category = prefs.category;
+let list = [];
+let index = 0;
+let playing = false, runToken = 0, raf = null;
+let voices = [], voiceTurn = 0, waitingWorker = null, reloadingByUpdate = false;
 
-      let finished = false;
-      const done = () => {
-        if (finished) return;
-        finished = true;
-        clearTimeout(safetyTimer);
-        resolve();
-      };
-      const safetyTimer = setTimeout(done, 9500);
-      utter.onend = done;
-      utter.onerror = done;
-      speechSynthesis.speak(utter);
-    });
-  }
+const $ = (id) => document.getElementById(id);
 
-  function waitPause(ms, token) {
-    return new Promise((resolve) => {
-      if (ms <= 0 || token !== runToken) {
-        resolve();
-        return;
-      }
-      pauseTimer = setTimeout(() => {
-        resolve();
-      }, ms);
-    });
-  }
+function getCategories() {
+  return ["全部", ...new Set(cards.map((c) => c.cat || "未分类"))];
+}
 
-  /**
-   * 卡片读完后的缓冲停顿进度动画，结束后自动切下一张循环播放
-   */
-  function animateCardEndPause(duration, token, onComplete) {
-    const start = Date.now();
-    function frame() {
-      if (token !== runToken || !playing) return;
-      const elapsed = Date.now() - start;
-      const pct = Math.min(100, 70 + (elapsed / duration) * 30);
-      $("bar").style.width = pct + "%";
-      if (elapsed >= duration) {
-        onComplete();
-        return;
-      }
-      raf = requestAnimationFrame(frame);
-    }
-    raf = requestAnimationFrame(frame);
-  }
-
-  /**
-   * 获取有效朗读次数；若单词和例句都选 0 次，则兜底至少朗读 1 次单词
-   */
-  function getEffectiveRepeats(notifyIfZero = false) {
-    let wCount = parseInt($("wordRepeat").value, 10);
-    let sCount = parseInt($("sentenceRepeat").value, 10);
-    if (Number.isNaN(wCount)) wCount = 3;
-    if (Number.isNaN(sCount)) sCount = 1;
-    if (wCount === 0 && sCount === 0) {
-      wCount = 1;
-      if (notifyIfZero) {
-        toast("单词与例句次数均为 0，已自动朗读 1 次单词");
-      }
-    }
-    return { wCount, sCount };
-  }
-
-  async function runCardPlayback(token, notifyZero = false) {
-    if (!playing || token !== runToken) return;
-    const c = currentCard();
-    const { wCount, sCount } = getEffectiveRepeats(notifyZero);
-    const totalSteps = Math.max(1, wCount + (c.s ? sCount : 0));
-    let completedSteps = 0;
-
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-
-    for (let i = 1; i <= wCount; i++) {
-      if (!playing || token !== runToken) return;
-      $("voiceStatus").textContent = `单词朗读中 (${i}/${wCount})`;
-      $("bar").style.width = Math.min(68, Math.round((completedSteps / totalSteps) * 68) + 8) + "%";
-      await speakOnce(c.w, token);
-      completedSteps++;
-      if (!playing || token !== runToken) return;
-      if (i < wCount || (c.s && sCount > 0)) {
-        await waitPause(BETWEEN_REPEAT_PAUSE, token);
-      }
-    }
-
-    if (c.s && sCount > 0) {
-      for (let j = 1; j <= sCount; j++) {
-        if (!playing || token !== runToken) return;
-        $("voiceStatus").textContent = `例句朗读中 (${j}/${sCount})`;
-        $("bar").style.width = Math.min(68, Math.round((completedSteps / totalSteps) * 68) + 8) + "%";
-        await speakOnce(c.s, token);
-        completedSteps++;
-        if (!playing || token !== runToken) return;
-        if (j < sCount) {
-          await waitPause(BETWEEN_REPEAT_PAUSE, token);
-        }
-      }
-    }
-
-    if (!playing || token !== runToken) return;
-    $("bar").style.width = "70%";
-    $("voiceStatus").textContent = "跟读停顿，准备下一张";
-
-    animateCardEndPause(AFTER_CARD_PAUSE, token, () => {
-      if (!playing || token !== runToken) return;
-      index = (index + 1) % list.length;
-      persistAll();
-      showCard();
-      runCardPlayback(token, false);
-    });
-  }
-
-  function stop(resetBar = true) {
-    playing = false;
-    runToken++;
-    clearTimeout(pauseTimer);
-    cancelAnimationFrame(raf);
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    $("play").textContent = "▶ 开始播放";
-    $("voiceStatus").textContent = "已暂停";
-    if (resetBar) $("bar").style.width = "0%";
-  }
-
-  function start(notifyZero = true) {
-    if (!("speechSynthesis" in window)) {
-      toast("当前浏览器不支持语音合成，请使用 iPhone Safari 打开。");
-      return;
-    }
-    if (playing) {
-      stop(true);
-      return;
-    }
-    playing = true;
-    const token = ++runToken;
-    $("play").textContent = "Ⅱ 暂停播放";
-    runCardPlayback(token, notifyZero);
-  }
-
-  function move(step) {
-    const wasPlaying = playing;
-    stop(true);
-    index = (index + step + list.length) % list.length;
-    persistAll();
-    showCard();
-    if (wasPlaying) start(false);
-  }
-
-  function replayCurrent() {
-    if (!("speechSynthesis" in window)) {
-      toast("当前浏览器不支持语音合成。");
-      return;
-    }
-    const wasPlaying = playing;
-    stop(true);
-    showCard();
-    playing = true;
-    const token = ++runToken;
-    $("play").textContent = "Ⅱ 暂停播放";
-    runCardPlayback(token, true).then(() => {
-      if (!wasPlaying && token === runToken) {
-        stop(false);
-        $("bar").style.width = "100%";
-        $("voiceStatus").textContent = "本张重听完成";
-      }
-    });
-  }
-
-  /**
-   * 解析竖线“|”分隔的粘贴词条文本
-   */
-  function parsePipeLines(raw) {
-    const lines = raw
-      .split(/\r?\n/)
-      .map((l) => l.trim())
-      .filter(Boolean);
-
-    const parsed = [];
-    for (const line of lines) {
-      const parts = line.split("|").map((p) => p.trim());
-      if (parts.length < 2) continue;
-      if (/^分类$/i.test(parts[0]) && /^单词$/i.test(parts[1])) continue;
-      const cat = parts[0] || "自定义 Custom";
-      const w = (parts[1] || "").toUpperCase();
-      if (!w) continue;
-      const ipa = parts[2] || "";
-      const s = parts[3] || "";
-      const cn = parts[4] || "";
-      const img = parts[5] || "";
-      parsed.push({ cat, w, ipa, s, cn, img });
-    }
-    return parsed;
-  }
-
-  function toast(msg) {
-    $("toast").textContent = msg;
-    $("toast").classList.add("show");
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => $("toast").classList.remove("show"), 3000);
-  }
-
-  function copyTextSafe(text, successMsg) {
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      toast(successMsg);
-    } catch (_) {
-      toast("复制失败，请手动长按文本复制。");
-    }
-  }
-
-  // 切入后台或锁屏时自动暂停，防止 iOS 语音队列挂起
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && playing) {
-      stop(true);
-      $("voiceStatus").textContent = "已切到后台，自动暂停";
-    }
-  });
-
-  $("play").onclick = () => start(true);
-  $("prev").onclick = () => move(-1);
-  $("next").onclick = () => move(1);
-  $("replay").onclick = replayCurrent;
-
-  $("resetIndexBtn").onclick = () => {
-    const wasPlaying = playing;
-    stop(true);
-    index = 0;
-    persistAll();
-    showCard();
-    toast(`已回到“${category}”第 1 张`);
-    if (wasPlaying) start(false);
-  };
-
-  // 播放中切换次数或语速时，立即按新配置继续当前卡片
-  const onPlaybackSettingChange = () => {
-    $("rateSelect").value = normalizeRateOption($("rateSelect").value);
-    persistAll();
-    if (playing) {
-      const keepIdx = index;
-      stop(true);
-      index = keepIdx;
-      showCard();
-      start(false);
-    }
-  };
-
-  $("wordRepeat").onchange = onPlaybackSettingChange;
-  $("sentenceRepeat").onchange = onPlaybackSettingChange;
-  $("rateSelect").onchange = onPlaybackSettingChange;
-
-  $("togglePastePanel").onclick = () => {
-    const open = $("pastePanel").classList.toggle("open");
-    $("pasteArrow").textContent = open ? "收起 ▴" : "展开 ▾";
-  };
-
-  $("fillSampleBtn").onclick = () => {
-    $("pasteTextarea").value = SAMPLE_PASTE_LINES;
-    toast("已填入 3 条示例词条，可直接点“确认加入词库”");
-  };
-
-  $("applyPasteBtn").onclick = () => {
-    const raw = $("pasteTextarea").value.trim();
-    if (!raw) {
-      toast("请先粘贴一行或多行词库内容。");
-      return;
-    }
-    const items = parsePipeLines(raw);
-    if (!items.length) {
-      toast("未能识别有效词条，请检查是否用“|”分隔。");
-      return;
-    }
-    const mode = $("addMode").value;
-    stop(true);
-    if (mode === "replace") {
-      cards = items;
-      progressMap = {};
-      category = "全部";
-    } else {
-      cards = [...cards, ...items];
-    }
-    saveJson(STORAGE_KEYS.CARDS, cards);
-    syncCategoryAndIndex(mode === "append");
-    persistAll();
-    renderTabs();
-    showCard();
-    $("pasteTextarea").value = "";
-    toast(`已${mode === "replace" ? "覆盖并导入" : "追加"} ${items.length} 个词条（共 ${cards.length} 张）`);
-  };
-
-  $("copyVocabBtn").onclick = () => {
-    const lines = cards.map((c) =>
-      [c.cat, c.w, c.ipa || "", c.s || "", c.cn || "", c.img || ""].join(" | ")
-    );
-    copyTextSafe(lines.join("\n"), `已复制当前全部 ${cards.length} 条词库文本，可备份至仓库`);
-  };
-
-  $("resetDefaultBtn").onclick = () => {
-    stop(true);
-    cards = [...DEFAULT_CARDS];
-    progressMap = {};
+function rebuildList(keepIndexIfPossible = false) {
+  const cats = getCategories();
+  if (!cats.includes(category)) category = "全部";
+  list = category === "全部" ? cards.slice() : cards.filter((x) => (x.cat || "未分类") === category);
+  if (!list.length) {
+    cards = DEFAULT_CARDS.slice();
+    saveCards();
     category = "全部";
-    saveJson(STORAGE_KEYS.CARDS, cards);
-    syncCategoryAndIndex(false);
-    persistAll();
-    renderTabs();
+    list = cards.slice();
+  }
+  const savedIdx = Number(progressMap[category] ?? 0);
+  if (keepIndexIfPossible) {
+    index = Math.min(Math.max(0, index), list.length - 1);
+  } else {
+    index = Math.min(Math.max(0, savedIdx), list.length - 1);
+  }
+  saveCategoryProgress(category, index);
+}
+
+function renderTabs() {
+  const cats = getCategories();
+  $("tabs").innerHTML = "";
+  cats.forEach((c) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (category === c ? " active" : "");
+    b.textContent = c;
+    b.onclick = () => {
+      const wasPlaying = playing;
+      stop(true);
+      category = c;
+      rebuildList(false);
+      savePrefs();
+      renderTabs();
+      showCard();
+      if (wasPlaying) start();
+    };
+    $("tabs").appendChild(b);
+  });
+}
+
+function current() {
+  return list[index];
+}
+
+function showPhoto(c) {
+  const img = $("photo");
+  const fb = $("photoFallback");
+  $("fbWord").textContent = c.w || "";
+  $("fbIpa").textContent = c.ipa || "";
+  if (!c.img || !c.img.trim()) {
+    img.style.display = "none";
+    fb.classList.add("show");
+    return;
+  }
+  fb.classList.remove("show");
+  img.style.display = "block";
+  img.onload = () => {
+    fb.classList.remove("show");
+    img.style.display = "block";
+  };
+  img.onerror = () => {
+    img.style.display = "none";
+    fb.classList.add("show");
+  };
+  img.src = c.img.trim();
+}
+
+function showCard() {
+  const c = current();
+  showPhoto(c);
+  $("photo").alt = c.w || "英语卡片";
+  $("word").textContent = c.w || "";
+  $("ipa").textContent = c.ipa || "";
+  $("sentence").textContent = c.s || "";
+  $("meaning").textContent = c.cn || "";
+  $("categoryName").textContent = c.cat || "未分类";
+  $("counter").textContent = (index + 1) + " / " + list.length;
+  $("bar").style.width = "0%";
+  $("voiceStatus").textContent = playing ? "准备朗读" : "点击“开始播放”听发音";
+  saveCategoryProgress(category, index);
+}
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  voices = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+}
+
+if ("speechSynthesis" in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickVoice() {
+  loadVoices();
+  if (!voices.length) return null;
+  const female = voices.find((v) => /samantha|ava|allison|susan|karen|victoria|zoe|jenny|aria/i.test(v.name));
+  const male = voices.find((v) => /alex|daniel|fred|tom|guy|aaron|lee|jorge/i.test(v.name));
+  const pool = [female, male].filter(Boolean);
+  if (pool.length >= 2) {
+    const v = pool[voiceTurn % 2];
+    voiceTurn++;
+    return v;
+  }
+  const v = voices[voiceTurn % voices.length];
+  voiceTurn++;
+  return v;
+}
+
+function getEffectiveRate() {
+  const opt = normalizeSpeedOption($("speedSelect").value);
+  return SPEED_RATE_MAP[opt] ?? 0.8;
+}
+
+function waitMs(ms, token) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    function step() {
+      if (token !== runToken || !playing) {
+        resolve();
+        return;
+      }
+      if (Date.now() - start >= ms) {
+        resolve();
+        return;
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function speakText(text, token) {
+  return new Promise((resolve) => {
+    if (!("speechSynthesis" in window) || token !== runToken || !text) {
+      resolve();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = getEffectiveRate();
+    u.pitch = 1;
+    const v = pickVoice();
+    if (v) u.voice = v;
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(guard);
+      resolve();
+    };
+    const guard = setTimeout(finish, 7500);
+    u.onend = finish;
+    u.onerror = finish;
+    speechSynthesis.speak(u);
+  });
+}
+
+function animatePause(duration, token, onDone) {
+  const startTime = Date.now();
+  function step() {
+    if (token !== runToken || !playing) return;
+    const elapsed = Date.now() - startTime;
+    const pct = Math.min(100, (elapsed / duration) * 100);
+    $("bar").style.width = pct + "%";
+    if (elapsed >= duration) {
+      onDone();
+      return;
+    }
+    raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+}
+
+async function runCardCycle(token) {
+  if (!playing || token !== runToken) return;
+  const c = current();
+  let wTimes = parseInt($("wordCount").value, 10) || 0;
+  let sTimes = parseInt($("sentenceCount").value, 10) || 0;
+  if (wTimes === 0 && sTimes === 0) {
+    wTimes = 1;
+    $("wordCount").value = "1";
+    savePrefs();
+    toast("单词和例句均设为0次，已自动按单词1次朗读");
+  }
+
+  $("bar").style.width = "8%";
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+
+  const totalSteps = wTimes + sTimes;
+  let completedSteps = 0;
+
+  for (let i = 1; i <= wTimes; i++) {
+    if (!playing || token !== runToken) return;
+    $("voiceStatus").textContent = `美式单词朗读中 (${i}/${wTimes})`;
+    await speakText(c.w, token);
+    if (!playing || token !== runToken) return;
+    completedSteps++;
+    $("bar").style.width = Math.min(80, Math.round((completedSteps / totalSteps) * 75)) + "%";
+    if (i < wTimes || sTimes > 0) {
+      await waitMs(INTER_REPEAT_PAUSE, token);
+    }
+  }
+
+  for (let j = 1; j <= sTimes; j++) {
+    if (!playing || token !== runToken) return;
+    $("voiceStatus").textContent = `美式例句朗读中 (${j}/${sTimes})`;
+    await speakText(c.s, token);
+    if (!playing || token !== runToken) return;
+    completedSteps++;
+    $("bar").style.width = Math.min(80, Math.round((completedSteps / totalSteps) * 75)) + "%";
+    if (j < sTimes) {
+      await waitMs(INTER_REPEAT_PAUSE, token);
+    }
+  }
+
+  if (!playing || token !== runToken) return;
+  $("bar").style.width = "80%";
+  $("voiceStatus").textContent = "稍作停顿，准备下一张";
+
+  animatePause(AFTER_SPEAK_PAUSE, token, () => {
+    if (!playing || token !== runToken) return;
+    index = (index + 1) % list.length;
     showCard();
-    toast("已恢复默认 20 张词卡并清空进度记忆。");
-  };
+    runCardCycle(token);
+  });
+}
 
-  $("install").onclick = () => {
-    toast("在 iPhone Safari 中点底部“分享”按钮，选择“添加到主屏幕”即可像 App 一样打开。");
-  };
+function stop(resetBar = true) {
+  playing = false;
+  runToken++;
+  cancelAnimationFrame(raf);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("play").textContent = "▶ 开始播放";
+  $("voiceStatus").textContent = "已暂停";
+  if (resetBar) $("bar").style.width = "0%";
+}
 
-  $("demoUpdateBtn").onclick = () => {
-    $("updateBanner").classList.toggle("show");
-  };
+function start() {
+  if (!("speechSynthesis" in window)) {
+    toast("此浏览器不支持语音播放，请使用 iPhone Safari。");
+    return;
+  }
+  if (playing) {
+    stop(true);
+    return;
+  }
+  playing = true;
+  const token = ++runToken;
+  $("play").textContent = "Ⅱ 暂停播放";
+  runCardCycle(token);
+}
 
-  $("applyUpdate").onclick = () => {
-    $("updateBanner").classList.remove("show");
-    toast("已模拟应用新版本提示横幅");
-  };
+function move(n) {
+  const wasPlaying = playing;
+  stop(true);
+  index = (index + n + list.length) % list.length;
+  showCard();
+  if (wasPlaying) start();
+}
 
-  // 初始化恢复次数、4 档语速与分类记忆索引
-  $("wordRepeat").value = settings.wordRepeat;
-  $("sentenceRepeat").value = settings.sentenceRepeat;
-  $("rateSelect").value = normalizeRateOption(settings.rate);
-  syncCategoryAndIndex(true);
+function replayCurrent() {
+  if (!("speechSynthesis" in window)) return;
+  const wasPlaying = playing;
+  stop(true);
+  showCard();
+  playing = true;
+  const token = ++runToken;
+  $("play").textContent = "Ⅱ 暂停播放";
+  runCardCycle(token).then(() => {
+    if (!wasPlaying && token === runToken) {
+      stop(false);
+      $("bar").style.width = "100%";
+      $("voiceStatus").textContent = "朗读完成";
+    }
+  });
+}
+
+function parsePastedCards(rawText) {
+  const lines = rawText.split(/?
+/).map((l) => l.trim()).filter(Boolean);
+  const parsed = [];
+  for (const line of lines) {
+    const parts = line.split("|").map((p) => p.trim());
+    if (parts.length < 2) continue;
+    const cat = parts[0] || "自定义词库";
+    const w = (parts[1] || "").toUpperCase();
+    const ipa = parts[2] || "";
+    const s = parts[3] || (w ? `This is ${w.toLowerCase()}.` : "");
+    const cn = parts[4] || "";
+    const img = parts[5] || "";
+    if (!w) continue;
+    parsed.push({ cat, w, ipa, s, cn, img });
+  }
+  return parsed;
+}
+
+function applyPasted(mode) {
+  const raw = $("pasteArea").value.trim();
+  if (!raw) {
+    toast("请先粘贴一行或多行词条");
+    return;
+  }
+  const items = parsePastedCards(raw);
+  if (!items.length) {
+    toast("未识别到有效词条，请检查是否用 | 分隔");
+    return;
+  }
+  const wasPlaying = playing;
+  stop(true);
+  if (mode === "replace") {
+    cards = items;
+    progressMap = {};
+    try { localStorage.setItem(STORAGE_KEYS.progress, "{}"); } catch (_) {}
+    category = "全部";
+  } else {
+    cards = cards.concat(items);
+  }
+  saveCards();
+  rebuildList(false);
+  savePrefs();
   renderTabs();
   showCard();
+  toast(mode === "replace" ? `已覆盖为 ${items.length} 条新词库` : `已追加 ${items.length} 条新词`);
+  if (wasPlaying) start();
+}
+
+function formatCardsAsText(arr) {
+  return arr.map((c) => [c.cat || "", c.w || "", c.ipa || "", c.s || "", c.cn || "", c.img || ""].join(" | ")).join("
+");
+}
+
+function toast(t) {
+  $("toast").textContent = t;
+  $("toast").classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => $("toast").classList.remove("show"), 2800);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && playing) {
+    stop(true);
+    $("voiceStatus").textContent = "已切到后台，自动暂停";
+  }
+});
+
+$("wordCount").value = prefs.wordCount;
+$("sentenceCount").value = prefs.sentenceCount;
+$("speedSelect").value = prefs.speed;
+
+$("wordCount").onchange = () => {
+  savePrefs();
+  if (playing) {
+    stop(true);
+    start();
+  }
+};
+$("sentenceCount").onchange = () => {
+  savePrefs();
+  if (playing) {
+    stop(true);
+    start();
+  }
+};
+$("speedSelect").onchange = () => {
+  savePrefs();
+  toast(`语速已切换为 ${$("speedSelect").value} 倍速`);
+  if (playing) {
+    stop(true);
+    start();
+  }
+};
+
+$("play").onclick = start;
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("replay").onclick = replayCurrent;
+$("resetPos").onclick = () => {
+  const wasPlaying = playing;
+  stop(true);
+  index = 0;
+  saveCategoryProgress(category, 0);
+  showCard();
+  toast("已回到第 1 张");
+  if (wasPlaying) start();
+};
+
+$("toggleImport").onclick = () => {
+  const open = $("importBody").classList.toggle("open");
+  $("importArrow").textContent = open ? "收起" : "展开";
+};
+$("appendBtn").onclick = () => applyPasted("append");
+$("replaceBtn").onclick = () => applyPasted("replace");
+$("fillSampleBtn").onclick = () => {
+  $("pasteArea").value = [
+    "水果 | PEACH | /piːtʃ/ | I like peaches. | 我喜欢桃子。",
+    "水果 | MANGO | /ˈmæŋɡoʊ/ | The mango is sweet. | 这个芒果很甜。",
+    "日常 | WAKE UP | /weɪk ʌp/ | Time to wake up. | 该起床了。"
+  ].join("
+");
+  toast("已填入示例，可点“追加到词库”");
+};
+$("copyAllBtn").onclick = async () => {
+  const txt = formatCardsAsText(cards);
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast("已复制全部词库文本");
+  } catch (_) {
+    $("pasteArea").value = txt;
+    $("importBody").classList.add("open");
+    $("importArrow").textContent = "收起";
+    toast("已填入文本框，请长按全选复制");
+  }
+};
+$("restoreDefaultBtn").onclick = () => {
+  const wasPlaying = playing;
+  stop(true);
+  cards = DEFAULT_CARDS.slice();
+  progressMap = {};
+  try { localStorage.setItem(STORAGE_KEYS.progress, "{}"); } catch (_) {}
+  saveCards();
+  category = "全部";
+  rebuildList(false);
+  savePrefs();
+  renderTabs();
+  showCard();
+  toast("已恢复默认词库");
+  if (wasPlaying) start();
+};
+
+$("install").onclick = () => toast("Safari 中点“分享”图标，再选择“添加到主屏幕”。需先发布到 HTTPS 网址。");
+
+rebuildList(false);
+renderTabs();
+showCard();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloadingByUpdate) return;
+    reloadingByUpdate = true;
+    location.reload();
+  });
+
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("./service-worker.js");
+      if (reg.waiting) {
+        waitingWorker = reg.waiting;
+        $("updateBanner").classList.add("show");
+      }
+      reg.addEventListener("updatefound", () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && navigator.serviceWorker.controller) {
+            waitingWorker = nw;
+            $("updateBanner").classList.add("show");
+          }
+        });
+      });
+    } catch (_) {}
+  });
+
+  $("applyUpdate").onclick = () => {
+    if (waitingWorker) {
+      waitingWorker.postMessage({ type: "SKIP_WAITING" });
+    } else {
+      location.reload();
+    }
+  };
+}
 </script>
 </body>
 </html>
