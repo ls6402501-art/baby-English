@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=12">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=12">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -107,7 +107,6 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
       <div class="field">
         <label for="wordCount">单词次数</label>
         <select id="wordCount">
-          <option value="0">0次</option>
           <option value="1">1次</option>
           <option value="2">2次</option>
           <option value="3" selected>3次</option>
@@ -116,7 +115,6 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
       <div class="field">
         <label for="sentenceCount">例句次数</label>
         <select id="sentenceCount">
-          <option value="0">0次</option>
           <option value="1" selected>1次</option>
           <option value="2">2次</option>
         </select>
@@ -188,17 +186,17 @@ const DEFAULT_CARDS = [
 
 const STORAGE_KEYS = {
   cards: "daily_en_cards_v1",
-  prefs: "daily_en_prefs_v2",
+  prefs: "daily_en_prefs_v3",
   progress: "daily_en_progress_v1"
 };
 
 const AFTER_SPEAK_PAUSE = 500;
 const INTER_REPEAT_PAUSE = 420;
 const SPEED_RATE_MAP = {
-  "0.7": 0.65,
-  "0.8": 0.72,
-  "1": 0.8,
-  "1.2": 0.96
+  "0.7": 0.52,
+  "0.8": 0.58,
+  "1": 0.65,
+  "1.2": 0.78
 };
 
 function normalizeSpeedOption(raw) {
@@ -279,9 +277,11 @@ function loadPrefs() {
     const raw = localStorage.getItem(STORAGE_KEYS.prefs);
     if (raw) {
       const p = JSON.parse(raw);
+      const wc = parseInt(p.wordCount ?? "3", 10);
+      const sc = parseInt(p.sentenceCount ?? "1", 10);
       return {
-        wordCount: String(p.wordCount ?? "3"),
-        sentenceCount: String(p.sentenceCount ?? "1"),
+        wordCount: String(Number.isFinite(wc) && wc >= 1 ? wc : 3),
+        sentenceCount: String(Number.isFinite(sc) && sc >= 1 ? sc : 1),
         speed: normalizeSpeedOption(p.speed ?? "1"),
         category: p.category || "全部"
       };
@@ -599,12 +599,8 @@ async function runCardCycle(token) {
   const c = current();
   let wTimes = parseInt($("wordCount").value, 10) || 0;
   let sTimes = parseInt($("sentenceCount").value, 10) || 0;
-  if (wTimes === 0 && sTimes === 0) {
-    wTimes = 1;
-    $("wordCount").value = "1";
-    savePrefs();
-    toast("单词和例句均设为0次，已自动按单词1次朗读");
-  }
+  wTimes = Math.max(1, wTimes);
+  sTimes = Math.max(1, sTimes);
 
   $("bar").style.width = "8%";
   if ("speechSynthesis" in window) speechSynthesis.cancel();
