@@ -1,4 +1,4 @@
-const CACHE_VERSION = "daily-english-v5";
+const CACHE_VERSION = "daily-english-v7";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

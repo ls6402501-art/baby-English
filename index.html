@@ -164,26 +164,26 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
 
 <script>
 const DEFAULT_CARDS = [
-  {cat:"动物 Animals",w:"DOG",ipa:"/dɔːɡ/",s:"It's a dog.",cn:"这是一只狗。",img:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"CAT",ipa:"/kæt/",s:"It's a cat.",cn:"这是一只猫。",img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"BIRD",ipa:"/bɜːrd/",s:"I see a bird.",cn:"我看见一只鸟。",img:"https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"RABBIT",ipa:"/ˈræbɪt/",s:"The rabbit can jump.",cn:"兔子会跳。",img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"动物 Animals",w:"DUCK",ipa:"/dʌk/",s:"A yellow duck.",cn:"一只黄色的小鸭子。",img:"https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"APPLE",ipa:"/ˈæpəl/",s:"I like apples.",cn:"我喜欢苹果。",img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"BANANA",ipa:"/bəˈnænə/",s:"A yellow banana.",cn:"一根黄色的香蕉。",img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"ORANGE",ipa:"/ˈɔːrɪndʒ/",s:"This is an orange.",cn:"这是一个橙子。",img:"https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"STRAWBERRY",ipa:"/ˈstrɔːberi/",s:"The strawberry is red.",cn:"草莓是红色的。",img:"https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"水果 Fruits",w:"GRAPES",ipa:"/ɡreɪps/",s:"I want some grapes.",cn:"我想吃一些葡萄。",img:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"RED",ipa:"/red/",s:"It is red.",cn:"它是红色的。",img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"BLUE",ipa:"/bluː/",s:"The sky is blue.",cn:"天空是蓝色的。",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"YELLOW",ipa:"/ˈjeloʊ/",s:"The sun is yellow.",cn:"太阳是黄色的。",img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"GREEN",ipa:"/ɡriːn/",s:"The leaf is green.",cn:"叶子是绿色的。",img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"颜色 Colors",w:"PINK",ipa:"/pɪŋk/",s:"I see a pink flower.",cn:"我看见一朵粉色的花。",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"EAT",ipa:"/iːt/",s:"Time to eat.",cn:"吃饭时间到了。",img:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"DRINK",ipa:"/drɪŋk/",s:"Drink some water.",cn:"喝点水。",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"SLEEP",ipa:"/sliːp/",s:"It's time to sleep.",cn:"该睡觉了。",img:"https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"WASH",ipa:"/wɑːʃ/",s:"Wash your hands.",cn:"洗洗手。",img:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=82"},
-  {cat:"日常 Daily Life",w:"JUMP",ipa:"/dʒʌmp/",s:"Let's jump!",cn:"我们跳一跳吧！",img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=82"}
+  {cat:"动物 Animals",w:"Dog",ipa:"/dɔːɡ/",s:"It's a dog.",cn:"这是一只狗。",img:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"Cat",ipa:"/kæt/",s:"It's a cat.",cn:"这是一只猫。",img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"Bird",ipa:"/bɜːrd/",s:"I see a bird.",cn:"我看见一只鸟。",img:"https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"Rabbit",ipa:"/ˈræbɪt/",s:"The rabbit can jump.",cn:"兔子会跳。",img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"动物 Animals",w:"Duck",ipa:"/dʌk/",s:"A yellow duck.",cn:"一只黄色的小鸭子。",img:"https://images.unsplash.com/photo-1555852095-64e7428df0fa?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"Apple",ipa:"/ˈæpəl/",s:"I like apples.",cn:"我喜欢苹果。",img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"Banana",ipa:"/bəˈnænə/",s:"A yellow banana.",cn:"一根黄色的香蕉。",img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"Orange",ipa:"/ˈɔːrɪndʒ/",s:"This is an orange.",cn:"这是一个橙子。",img:"https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"Strawberry",ipa:"/ˈstrɔːberi/",s:"The strawberry is red.",cn:"草莓是红色的。",img:"https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"水果 Fruits",w:"Grapes",ipa:"/ɡreɪps/",s:"I want some grapes.",cn:"我想吃一些葡萄。",img:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"Red",ipa:"/red/",s:"It is red.",cn:"它是红色的。",img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"Blue",ipa:"/bluː/",s:"The sky is blue.",cn:"天空是蓝色的。",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"Yellow",ipa:"/ˈjeloʊ/",s:"The sun is yellow.",cn:"太阳是黄色的。",img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"Green",ipa:"/ɡriːn/",s:"The leaf is green.",cn:"叶子是绿色的。",img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"颜色 Colors",w:"Pink",ipa:"/pɪŋk/",s:"I see a pink flower.",cn:"我看见一朵粉色的花。",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"Eat",ipa:"/iːt/",s:"Time to eat.",cn:"吃饭时间到了。",img:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"Drink",ipa:"/drɪŋk/",s:"Drink some water.",cn:"喝点水。",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"Sleep",ipa:"/sliːp/",s:"It's time to sleep.",cn:"该睡觉了。",img:"https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"Wash",ipa:"/wɑːʃ/",s:"Wash your hands.",cn:"洗洗手。",img:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=82"},
+  {cat:"日常 Daily Life",w:"Jump",ipa:"/dʒʌmp/",s:"Let's jump!",cn:"我们跳一跳吧！",img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=82"}
 ];
 
 const STORAGE_KEYS = {
@@ -212,12 +212,60 @@ function normalizeSpeedOption(raw) {
   return "1.2";
 }
 
+const LOWER_MINOR_WORDS = new Set([
+  "a", "an", "the", "and", "or", "but", "for", "nor", "so", "yet",
+  "in", "on", "at", "to", "of", "by", "up", "off", "over", "under", "with", "from", "into"
+]);
+
+function normalizeDisplayWord(rawText) {
+  let t = String(rawText || "").trim();
+  if (!t) return "";
+  // 合并多余空白
+  t = t.replace(/\s+/g, " ");
+  // 纯单个英文字母（如 A、I）：独立 I 大写，其他单字母（如示例/字母卡）保持大写或按实际输入
+  if (/^[A-Za-z]$/.test(t)) {
+    return t.toUpperCase();
+  }
+  const words = t.split(" ");
+  return words
+    .map((token, idx) => {
+      // 保留带斜杠的音标/变体或纯符号
+      if (/^[\/\\]/.test(token)) return token;
+      // 处理连字符词或撇号词，如 wake-up、don't、it's
+      return token
+        .split("-")
+        .map((part, pIdx) => {
+          if (!part) return part;
+          const lower = part.toLowerCase();
+          if (lower === "i") return "I";
+          // 首词或连字符首段始终首字母大写；非首词的常见虚词/介词/冠词小写
+          if (idx > 0 && pIdx === 0 && LOWER_MINOR_WORDS.has(lower)) {
+            return lower;
+          }
+          // 若用户原本做了混合大小写（非全大写也非全小写，如 iPhone / eBay），保留其自定义大小写
+          const hasUpper = /[A-Z]/.test(part);
+          const hasLower = /[a-z]/.test(part);
+          if (hasUpper && hasLower) {
+            return part;
+          }
+          return lower.charAt(0).toUpperCase() + lower.slice(1);
+        })
+        .join("-");
+    })
+    .join(" ");
+}
+
 function loadCards() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.cards);
     if (!raw) return DEFAULT_CARDS.slice();
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length) return parsed;
+    if (Array.isArray(parsed) && parsed.length) {
+      return parsed.map((item) => ({
+        ...item,
+        w: normalizeDisplayWord(item.w || "")
+      }));
+    }
   } catch (_) {}
   return DEFAULT_CARDS.slice();
 }
@@ -329,7 +377,7 @@ function current() {
 function showPhoto(c) {
   const img = $("photo");
   const fb = $("photoFallback");
-  $("fbWord").textContent = c.w || "";
+  $("fbWord").textContent = normalizeDisplayWord(c.w) || "";
   $("fbIpa").textContent = c.ipa || "";
   if (!c.img || !c.img.trim()) {
     img.style.display = "none";
@@ -352,8 +400,8 @@ function showPhoto(c) {
 function showCard() {
   const c = current();
   showPhoto(c);
-  $("photo").alt = c.w || "英语卡片";
-  $("word").textContent = c.w || "";
+  $("photo").alt = (normalizeDisplayWord(c.w) || "英语卡片");
+  $("word").textContent = normalizeDisplayWord(c.w) || "";
   $("ipa").textContent = c.ipa || "";
   $("sentence").textContent = c.s || "";
   $("meaning").textContent = c.cn || "";
@@ -364,9 +412,33 @@ function showCard() {
   saveCategoryProgress(category, index);
 }
 
+function formatSpeakText(rawText, isWord = false) {
+  let t = String(rawText || "").trim();
+  if (!t) return "";
+  // 去掉首尾常见标点，避免 TTS 停顿或误读
+  t = t.replace(/^[“"'（(【\s]+|[”"'）)】\s]+$/g, "");
+  if (isWord) {
+    // 若是纯字母（1~20个字母，不含空格和连字符），转成首字母大写、其余小写
+    // 防止 iOS / Android 语音引擎把全大写词如 CAT、DOG、APPLE 拼读成 C-A-T
+    if (/^[A-Za-z]{1,20}$/.test(t)) {
+      t = t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+    }
+  }
+  // 句末确保有自然停顿标点，且避免连续标点让手机语音读出符号名
+  t = t.replace(/([.!?…])+/g, "$1");
+  if (!isWord && t && !/[.!?]$/.test(t)) {
+    t = t + ".";
+  }
+  return t;
+}
+
 function loadVoices() {
   if (!("speechSynthesis" in window)) return;
-  voices = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("en-us"));
+  const all = speechSynthesis.getVoices() || [];
+  // 优先筛选 en-US，其次任意 en-*，最后兜底全部可用语音（部分手机浏览器 voices 列表 lang 标注不规范）
+  const us = all.filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("en-us"));
+  const en = all.filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("en"));
+  voices = us.length ? us : (en.length ? en : all);
 }
 
 if ("speechSynthesis" in window) {
@@ -374,71 +446,94 @@ if ("speechSynthesis" in window) {
   speechSynthesis.onvoiceschanged = loadVoices;
 }
 
+function scoreVoice(v) {
+  const name = (v.name || "").toLowerCase();
+  const lang = (v.lang || "").toLowerCase().replace("_", "-");
+  let score = 0;
+  if (lang === "en-us") score += 100;
+  else if (lang.startsWith("en-us")) score += 85;
+  else if (lang.startsWith("en")) score += 50;
+
+  if (/samantha|ava|aaron|nicky|allison|susan|karen|victoria|zoe|jenny|aria|guy|alex|daniel/.test(name)) {
+    score += 30;
+  }
+  if (/google/.test(name) && /us|english/.test(name)) score += 20;
+  if (/compact|espeak|festival|eloquence/.test(name)) score -= 25;
+  if (v.localService) score += 10;
+  return score;
+}
+
 function pickVoice() {
   loadVoices();
   if (!voices.length) return null;
-  const female = voices.find((v) => /samantha|ava|allison|susan|karen|victoria|zoe|jenny|aria/i.test(v.name));
-  const male = voices.find((v) => /alex|daniel|fred|tom|guy|aaron|lee|jorge/i.test(v.name));
+  const ranked = voices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
+  const female = ranked.find((v) => /samantha|ava|allison|susan|karen|victoria|zoe|jenny|aria|nicky/i.test(v.name));
+  const male = ranked.find((v) => /aaron|alex|daniel|fred|tom|guy|lee/i.test(v.name));
   const pool = [female, male].filter(Boolean);
   if (pool.length >= 2) {
     const v = pool[voiceTurn % 2];
     voiceTurn++;
     return v;
   }
-  const v = voices[voiceTurn % voices.length];
+  const v = ranked[voiceTurn % ranked.length];
   voiceTurn++;
   return v;
 }
 
-function getEffectiveRate() {
-  const opt = normalizeSpeedOption($("speedSelect").value);
-  return SPEED_RATE_MAP[opt] ?? 0.8;
-}
-
-function waitMs(ms, token) {
+function speakText(text, token, isWord = false) {
   return new Promise((resolve) => {
-    const start = Date.now();
-    function step() {
+    const spoken = formatSpeakText(text, isWord);
+    if (!("speechSynthesis" in window) || token !== runToken || !spoken) {
+      resolve();
+      return;
+    }
+
+    const launch = () => {
       if (token !== runToken || !playing) {
         resolve();
         return;
       }
-      if (Date.now() - start >= ms) {
+      const u = new SpeechSynthesisUtterance(spoken);
+      u.lang = "en-US";
+      u.rate = getEffectiveRate();
+      u.pitch = 1;
+      const v = pickVoice();
+      if (v) u.voice = v;
+
+      let done = false;
+      let started = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(guard);
+        clearTimeout(startGuard);
         resolve();
-        return;
+      };
+
+      const startGuard = setTimeout(() => {
+        if (!started) finish();
+      }, 1200);
+
+      const guard = setTimeout(finish, 7500);
+      u.onstart = () => {
+        started = true;
+        clearTimeout(startGuard);
+      };
+      u.onend = finish;
+      u.onerror = finish;
+
+      try {
+        speechSynthesis.speak(u);
+        if (speechSynthesis.paused) speechSynthesis.resume();
+      } catch (_) {
+        finish();
       }
-      requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  });
-}
-
-function speakText(text, token) {
-  return new Promise((resolve) => {
-    if (!("speechSynthesis" in window) || token !== runToken || !text) {
-      resolve();
-      return;
-    }
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = getEffectiveRate();
-    u.pitch = 1;
-    const v = pickVoice();
-    if (v) u.voice = v;
-
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      clearTimeout(guard);
-      resolve();
     };
-    const guard = setTimeout(finish, 7500);
-    u.onend = finish;
-    u.onerror = finish;
-    speechSynthesis.speak(u);
+
+    setTimeout(launch, 60);
   });
 }
+
 
 function animatePause(duration, token, onDone) {
   const startTime = Date.now();
@@ -477,7 +572,7 @@ async function runCardCycle(token) {
   for (let i = 1; i <= wTimes; i++) {
     if (!playing || token !== runToken) return;
     $("voiceStatus").textContent = `美式单词朗读中 (${i}/${wTimes})`;
-    await speakText(c.w, token);
+    await speakText(c.w, token, true);
     if (!playing || token !== runToken) return;
     completedSteps++;
     $("bar").style.width = Math.min(80, Math.round((completedSteps / totalSteps) * 75)) + "%";
@@ -489,7 +584,7 @@ async function runCardCycle(token) {
   for (let j = 1; j <= sTimes; j++) {
     if (!playing || token !== runToken) return;
     $("voiceStatus").textContent = `美式例句朗读中 (${j}/${sTimes})`;
-    await speakText(c.s, token);
+    await speakText(c.s, token, false);
     if (!playing || token !== runToken) return;
     completedSteps++;
     $("bar").style.width = Math.min(80, Math.round((completedSteps / totalSteps) * 75)) + "%";
@@ -532,6 +627,11 @@ function start() {
   playing = true;
   const token = ++runToken;
   $("play").textContent = "Ⅱ 暂停播放";
+  loadVoices();
+  try {
+    speechSynthesis.cancel();
+    if (speechSynthesis.paused) speechSynthesis.resume();
+  } catch (_) {}
   runCardCycle(token);
 }
 
@@ -567,7 +667,7 @@ function parsePastedCards(rawText) {
     const parts = line.split("|").map((p) => p.trim());
     if (parts.length < 2) continue;
     const cat = parts[0] || "自定义词库";
-    const w = (parts[1] || "").toUpperCase();
+    const w = normalizeDisplayWord(parts[1] || "");
     const ipa = parts[2] || "";
     const s = parts[3] || (w ? `This is ${w.toLowerCase()}.` : "");
     const cn = parts[4] || "";
@@ -675,9 +775,9 @@ $("appendBtn").onclick = () => applyPasted("append");
 $("replaceBtn").onclick = () => applyPasted("replace");
 $("fillSampleBtn").onclick = () => {
   $("pasteArea").value = [
-    "水果 | PEACH | /piːtʃ/ | I like peaches. | 我喜欢桃子。",
-    "水果 | MANGO | /ˈmæŋɡoʊ/ | The mango is sweet. | 这个芒果很甜。",
-    "日常 | WAKE UP | /weɪk ʌp/ | Time to wake up. | 该起床了。"
+    "水果 | Peach | /piːtʃ/ | I like peaches. | 我喜欢桃子。",
+    "水果 | Mango | /ˈmæŋɡoʊ/ | The mango is sweet. | 这个芒果很甜。",
+    "日常 | Wake up | /weɪk ʌp/ | Time to wake up. | 该起床了。"
   ].join("\n");
   toast("已填入示例，可点“追加到词库”");
 };

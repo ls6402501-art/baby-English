@@ -1,4 +1,4 @@
-每日英语跟读（iPhone PWA 网页版 · v5）
+每日英语跟读（iPhone PWA 网页版 · v7）
 ==========================================
 
 更新内容：
@@ -7,9 +7,11 @@
 
 包含文件：
 - index.html          : 完整网页应用
-- service-worker.js   : 离线缓存与自动更新支持（当前版本 daily-english-v5）
+- service-worker.js   : 离线缓存与自动更新支持（当前版本 daily-english-v7）
 - manifest.webmanifest: PWA 清单与 iPhone 添加到主屏幕配置
 - icon-192.png        : 桌面图标（192x192 PNG）
 - icon.svg            : 矢量图标（SVG）
 - AI扩词提示词.txt    : 批量生成竖线分隔词条的 AI 提示词模板
 - README.txt          : 部署与使用说明
+- 修复手机端语音引擎将全大写单词逐字母拼读的问题，优化英文语音筛选与队列唤醒
+- 单词显示与粘贴导入改为自然规范大小写，不再强制全部大写
