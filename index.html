@@ -455,6 +455,7 @@ function speakText(text, token, isWord = false) {
       u.pitch = 1;
       const v = pickVoice();
       if (v) u.voice = v;
+      updateVoiceDiagnostics(v, u.rate);
 
       let done = false;
       let started = false;
