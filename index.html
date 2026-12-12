@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:12px 9px;
 button.primary{background:#2f659d;color:#fff}
 button:disabled{opacity:.45}
 .progress{height:6px;background:#e3edf8;border-radius:8px;margin:16px 2px 8px;overflow:hidden}
-.bar{height:100%;width:0;background:#6d9fd2;transition:width .15s linear}
+.bar{height:100%;width:0;background:#6d9fd2;transition:width .1s linear}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#7c91a7;font-size:12px;flex-wrap:wrap}
 .link-btn{background:transparent;padding:2px 6px;border-radius:8px;font-size:12px;color:#2f659d;font-weight:600}
 .settings-panel{background:rgba(255,255,255,.82);border:1px solid #e1ebf7;border-radius:20px;padding:12px 14px;margin-top:14px}
@@ -158,7 +158,7 @@ textarea{width:100%;min-height:112px;border:1px solid #cfe0f3;border-radius:14px
 
   <button class="repair-btn" id="repairCacheVoice">🛠 一键修复缓存与语音（清理旧缓存并重载）</button>
   <button class="install" id="install">＋ 添加到 iPhone 主屏幕（查看说明）</button>
-  <p class="note">第一次请点“开始播放”授权美式语音。每张卡片按设定次数朗读完成后停留约1.5秒自动切下一张；切换分类或下次打开会自动接着上次位置往下读。</p>
+  <p class="note">第一次请点“开始播放”授权美式语音。每张卡片按设定次数朗读完成后停留0.5秒自动切下一张；切换分类或下次打开会自动接着上次位置往下读。</p>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -192,7 +192,7 @@ const STORAGE_KEYS = {
   progress: "daily_en_progress_v1"
 };
 
-const AFTER_SPEAK_PAUSE = 1500;
+const AFTER_SPEAK_PAUSE = 500;
 const INTER_REPEAT_PAUSE = 420;
 const SPEED_RATE_MAP = {
   "0.7": 0.7,
@@ -500,7 +500,7 @@ async function runCardCycle(token) {
 
   if (!playing || token !== runToken) return;
   $("bar").style.width = "80%";
-  $("voiceStatus").textContent = "稍作停顿，准备下一张";
+  $("voiceStatus").textContent = "稍作停顿0.5秒，准备下一张";
 
   animatePause(AFTER_SPEAK_PAUSE, token, () => {
     if (!playing || token !== runToken) return;
@@ -708,7 +708,6 @@ $("restoreDefaultBtn").onclick = () => {
   toast("已恢复默认词库");
   if (wasPlaying) start();
 };
-
 
 async function repairCacheAndVoice() {
   stop(true);

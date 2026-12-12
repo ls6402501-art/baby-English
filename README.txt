@@ -1,14 +1,15 @@
-每日英语跟读（iPhone PWA 网页版）
-====================================
+每日英语跟读（iPhone PWA 网页版 · v5）
+==========================================
+
+更新内容：
+- 朗读完成后切换到下一张卡片的停留时间缩短至 0.5 秒（500ms）
+- 保留 4 档校准语速（默认 1 倍速对应底层 0.8 语速）、单词/例句独立次数、分类进度记忆、竖线 | 粘贴加词与“一键修复缓存与语音”按钮
 
 包含文件：
-- index.html          : 主页面、词库、朗读与切卡逻辑、粘贴加词、分类进度记忆
-- service-worker.js   : 离线缓存与版本更新支持（每次发版可更新 CACHE_VERSION）
-- manifest.webmanifest: iPhone 添加到主屏幕配置
-- icon-192.png        : 桌面图标
-- icon.svg            : 矢量图标
-
-使用方式：
-1. 将本压缩包解压后覆盖更新到 GitHub 仓库并开启 GitHub Pages（HTTPS）。
-2. 在 iPhone Safari 中打开网址，点击“分享” -> “添加到主屏幕”。
-3. 以后每次修改代码或词库，记得将 service-worker.js 中的 CACHE_VERSION 递增（如 v4）。
+- index.html          : 完整网页应用
+- service-worker.js   : 离线缓存与自动更新支持（当前版本 daily-english-v5）
+- manifest.webmanifest: PWA 清单与 iPhone 添加到主屏幕配置
+- icon-192.png        : 桌面图标（192x192 PNG）
+- icon.svg            : 矢量图标（SVG）
+- AI扩词提示词.txt    : 批量生成竖线分隔词条的 AI 提示词模板
+- README.txt          : 部署与使用说明
