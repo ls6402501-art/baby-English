@@ -687,10 +687,7 @@ async function repairCacheAndVoice() {
     if ("speechSynthesis" in window) {
       speechSynthesis.cancel();
       loadVoices();
-      const testUtter = new SpeechSynthesisUtterance(" ");
-      testUtter.lang = "en-US";
-      testUtter.volume = 0;
-      speechSynthesis.speak(testUtter);
+      // 仅清空旧队列并重新读取可用语音，不插入额外的静音 utterance。
     }
   } catch (_) {}
 
