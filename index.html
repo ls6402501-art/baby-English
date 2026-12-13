@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
-<link rel="manifest" href="manifest.webmanifest?v=19">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=19">
+<link rel="manifest" href="manifest.webmanifest?v=20">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=20">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -63,7 +63,7 @@ select{border:1px solid #d7e5f5;border-radius:12px;padding:8px 10px;background:#
   </div>
 
   <header>
-    <div class="brand">📖 每日英语跟读 <span class="version">v19</span></div>
+    <div class="brand">📖 每日英语跟读 <span class="version">v20</span></div>
   </header>
 
   <nav class="tabs" id="tabs"></nav>
@@ -438,10 +438,11 @@ function speakText(text, token, isWord = false) {
       }
       const u = new SpeechSynthesisUtterance(spoken);
       u.lang = "en-US";
-      u.rate = getEffectiveRate();
       u.pitch = 1;
       const v = pickVoice();
       if (v) u.voice = v;
+      // 先确定语音，再设置速率，避免部分 iOS 语音引擎覆盖 rate。
+      u.rate = getEffectiveRate();
       let done = false;
       let started = false;
       const finish = () => {
@@ -472,7 +473,9 @@ function speakText(text, token, isWord = false) {
       }
     };
 
-    setTimeout(launch, 60);
+    // iPhone Safari 对语音启动时机敏感：首条语音必须在点击事件链内立即提交。
+    if (isIOSDevice()) launch();
+    else setTimeout(launch, 60);
   });
 }
 
@@ -486,6 +489,17 @@ function isIOSDevice() {
 function getEffectiveRate() {
   const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "0.8");
   return SPEED_RATE_MAP[opt] ?? 0.8;
+}
+
+function unlockIOSSpeech() {
+  if (!isIOSDevice() || !("speechSynthesis" in window)) return;
+  try {
+    const primer = new SpeechSynthesisUtterance(" ");
+    primer.lang = "en-US";
+    primer.volume = 0;
+    primer.rate = 10;
+    speechSynthesis.speak(primer);
+  } catch (_) {}
 }
 
 function waitMs(ms, token) {
@@ -531,8 +545,6 @@ async function runCardCycle(token) {
   sTimes = Math.max(1, sTimes);
 
   $("bar").style.width = "8%";
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-
   const totalSteps = wTimes + sTimes;
   let completedSteps = 0;
 
@@ -596,8 +608,9 @@ function start() {
   $("play").textContent = "Ⅱ 暂停播放";
   loadVoices();
   try {
-    speechSynthesis.cancel();
     if (speechSynthesis.paused) speechSynthesis.resume();
+    // 在用户点击“开始播放”的同步事件中解锁 iOS 语音队列。
+    unlockIOSSpeech();
   } catch (_) {}
   runCardCycle(token);
 }
@@ -618,6 +631,7 @@ function replayCurrent() {
   playing = true;
   const token = ++runToken;
   $("play").textContent = "Ⅱ 暂停播放";
+  unlockIOSSpeech();
   runCardCycle(token).then(() => {
     if (!wasPlaying && token === runToken) {
       stop(false);
@@ -726,7 +740,7 @@ $("install").onclick = () => toast("Safari 中点“分享”图标，再选择�
 
 async function initializeApp() {
   try {
-    const response = await fetch("./words.json?v=19", { cache: "no-cache" });
+    const response = await fetch("./words.json?v=20", { cache: "no-cache" });
     if (!response.ok) throw new Error("词库文件加载失败");
     const data = await response.json();
     const sourceWords = Array.isArray(data) ? data : data.words;
