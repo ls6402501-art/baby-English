@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="每日英语跟读">
-<link rel="manifest" href="manifest.webmanifest?v=20">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=20">
+<link rel="manifest" href="manifest.webmanifest?v=21">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=21">
 <title>每日英语跟读 · 单词与短句卡片</title>
 <style>
 :root{--blue:#285b91;--pale:#eaf3ff;--ink:#244665;--muted:#6c849b}
@@ -63,7 +63,7 @@ select{border:1px solid #d7e5f5;border-radius:12px;padding:8px 10px;background:#
   </div>
 
   <header>
-    <div class="brand">📖 每日英语跟读 <span class="version">v20</span></div>
+    <div class="brand">📖 每日英语跟读 <span class="version">v21</span></div>
   </header>
 
   <nav class="tabs" id="tabs"></nav>
@@ -444,24 +444,21 @@ function speakText(text, token, isWord = false) {
       // 先确定语音，再设置速率，避免部分 iOS 语音引擎覆盖 rate。
       u.rate = getEffectiveRate();
       let done = false;
-      let started = false;
+      let guard = 0;
       const finish = () => {
         if (done) return;
         done = true;
         clearTimeout(guard);
-        clearTimeout(startGuard);
         resolve();
       };
 
-      const startGuard = setTimeout(() => {
-        if (!started) finish();
-      }, 1200);
+      // 不用短超时提前结束：iOS 偶尔延迟触发事件，提前 resolve 可能让下一句挤进队列。
+      // 仅保留较长的故障保护；超时则清空卡住的队列，避免后续语音叠加。
+      guard = setTimeout(() => {
+        try { speechSynthesis.cancel(); } catch (_) {}
+        finish();
+      }, Math.max(20000, spoken.length * 450));
 
-      const guard = setTimeout(finish, 7500);
-      u.onstart = () => {
-        started = true;
-        clearTimeout(startGuard);
-      };
       u.onend = finish;
       u.onerror = finish;
 
@@ -489,17 +486,6 @@ function isIOSDevice() {
 function getEffectiveRate() {
   const opt = normalizeSpeedOption($("speedSelect") ? $("speedSelect").value : "0.8");
   return SPEED_RATE_MAP[opt] ?? 0.8;
-}
-
-function unlockIOSSpeech() {
-  if (!isIOSDevice() || !("speechSynthesis" in window)) return;
-  try {
-    const primer = new SpeechSynthesisUtterance(" ");
-    primer.lang = "en-US";
-    primer.volume = 0;
-    primer.rate = 10;
-    speechSynthesis.speak(primer);
-  } catch (_) {}
 }
 
 function waitMs(ms, token) {
@@ -609,8 +595,6 @@ function start() {
   loadVoices();
   try {
     if (speechSynthesis.paused) speechSynthesis.resume();
-    // 在用户点击“开始播放”的同步事件中解锁 iOS 语音队列。
-    unlockIOSSpeech();
   } catch (_) {}
   runCardCycle(token);
 }
@@ -631,7 +615,6 @@ function replayCurrent() {
   playing = true;
   const token = ++runToken;
   $("play").textContent = "Ⅱ 暂停播放";
-  unlockIOSSpeech();
   runCardCycle(token).then(() => {
     if (!wasPlaying && token === runToken) {
       stop(false);
@@ -740,7 +723,7 @@ $("install").onclick = () => toast("Safari 中点“分享”图标，再选择�
 
 async function initializeApp() {
   try {
-    const response = await fetch("./words.json?v=20", { cache: "no-cache" });
+    const response = await fetch("./words.json?v=21", { cache: "no-cache" });
     if (!response.ok) throw new Error("词库文件加载失败");
     const data = await response.json();
     const sourceWords = Array.isArray(data) ? data : data.words;
